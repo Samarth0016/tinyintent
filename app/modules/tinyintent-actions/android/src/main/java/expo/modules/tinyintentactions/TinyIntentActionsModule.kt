@@ -1,10 +1,12 @@
 package expo.modules.tinyintentactions
 
 import android.content.Context
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
+import android.net.Uri
 import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.provider.ContactsContract
@@ -94,6 +96,20 @@ class TinyIntentActionsModule : Module() {
         else -> throw IllegalArgumentException("Unknown volume action $action")
       }
       Math.round(am.getStreamVolume(s) * 100f / am.getStreamMaxVolume(s))
+    }
+
+    // Open a URL in a specific app when installed (e.g. Maps, YouTube), otherwise let Android pick.
+    Function("openUrl") { url: String, packageName: String? ->
+      val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+      if (packageName != null) {
+        try {
+          start(Intent(intent).setPackage(packageName))
+          return@Function packageName
+        } catch (_: ActivityNotFoundException) {
+        }
+      }
+      start(intent)
+      null
     }
 
     Function("openSettings") { action: String ->

@@ -78,3 +78,7 @@ powershell -File scripts/pull_results.ps1                                   # pu
 ```
 
 (`/usr/bin/bash` = Git Bash; plain `bash` on this machine resolves to WSL.)
+
+## Baseline results
+
+See [results/baseline.md](results/baseline.md). Best: Qwen2.5-1.5B 59.3% exact match (87.6% intent), Qwen3-0.6B 52.4% (80.7% intent), all on-device.

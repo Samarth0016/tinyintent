@@ -16,3 +16,19 @@
 - CPU-only inference; dotprod makes Q4_K_M/Q4_0 matmuls reasonably fast.
 - Thread sweep to try: 2 (big cores only), 4, 6, 8. Mixed big/little clusters often peak at 4 threads.
 - 3 models (~0.4 + 0.5 + 1.1 GB) fit in free storage, but keep an eye on space.
+
+## Thread sweep (Qwen3-0.6B Q4_K_M, llama.rn `bench(pp=256, tg=64)`, app in foreground)
+
+| Threads | Prompt tok/s | Gen tok/s |
+|---|---|---|
+| 2 | 37.9 | 7.2 |
+| 4 | 53.7 | 7.6 |
+| **6** | **58.9** | **8.6** |
+| 8 | 60.8 | 3.7 |
+
+6 threads is the sweet spot. At 8 the two slow-cluster stragglers stall every sync barrier and generation collapses.
+
+## Gotchas
+- **Lock screen = slow.** When the keyguard is up (or another app is in front and the screen times out), Android moves the app to the `background` cpuset (CPUs 0-3, A55 only) and generation drops to ~3 tok/s. Keep the phone unlocked with the app in the foreground for benchmarks.
+- **Thermals.** Sustained eval runs pushed the battery to ~41 C and Android thermal status to 4 (critical) while charging; later runs (Qwen2.5-1.5B) were measured under throttling, so their latency is pessimistic.
+- Constrained decoding (JSON-schema grammar) adds ~3-5 s per command on this CPU vs free decoding.

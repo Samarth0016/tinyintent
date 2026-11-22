@@ -108,7 +108,7 @@ const handlers: Record<string, (e: E) => Promise<string>> = {
     const body = encodeURIComponent(e.text);
     if (e.app === 'whatsapp') {
       if (!c) throw new Error(`Contact "${e.contact}" not found`);
-      await Linking.openURL(`https://wa.me/${waNumber(c.number)}?text=${body}`);
+      Actions.openUrl(`https://wa.me/${waNumber(c.number)}?text=${body}`, 'com.whatsapp');
       return `WhatsApp draft to ${c.name} - tap Send`;
     }
     await Linking.openURL(`smsto:${c ? encodeURIComponent(c.number) : ''}?body=${body}`);
@@ -122,9 +122,11 @@ const handlers: Record<string, (e: E) => Promise<string>> = {
   },
   async play_media(e) {
     const q = encodeURIComponent(e.query);
-    if (e.app === 'spotify') await Linking.openURL(`spotify:search:${q}`);
-    else await Linking.openURL(`https://www.youtube.com/results?search_query=${q}`);
-    return `Searching ${e.app ?? 'youtube'} for "${e.query}"`;
+    const via =
+      e.app === 'spotify'
+        ? Actions.openUrl(`spotify:search:${q}`, 'com.spotify.music')
+        : Actions.openUrl(`https://www.youtube.com/results?search_query=${q}`, 'com.google.android.youtube');
+    return `Searching ${e.app ?? 'youtube'} for "${e.query}"${via ? '' : ' (browser)'}`;
   },
   async open_app(e) {
     const name = String(e.app).toLowerCase().trim();
@@ -154,8 +156,11 @@ const handlers: Record<string, (e: E) => Promise<string>> = {
   },
   async navigate(e) {
     const mode = NAV_MODES.has(e.mode) ? `&travelmode=${e.mode}` : '';
-    await Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(e.destination)}${mode}`);
-    return `Directions to ${e.destination}${e.mode ? ` (${e.mode})` : ''}`;
+    const via = Actions.openUrl(
+      `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(e.destination)}${mode}`,
+      'com.google.android.apps.maps',
+    );
+    return `Directions to ${e.destination}${e.mode ? ` (${e.mode})` : ''}${via ? '' : ' (browser)'}`;
   },
   async add_note(e) {
     const path = Actions.writeFile('notes.txt', `${new Date().toISOString()}\t${e.text}\n`, true);

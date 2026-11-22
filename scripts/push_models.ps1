@@ -8,7 +8,7 @@ $dest = "/sdcard/Android/data/$pkg/files/models"
 $src = Join-Path $PSScriptRoot "..\.cache\models"
 & $adb shell mkdir -p $dest
 Get-ChildItem $src -Filter *.gguf | Where-Object { $_.Name -like "*$Only*" } | ForEach-Object {
-  $remoteSize = (& $adb shell "stat -c %s '$dest/$($_.Name)' 2>/dev/null").Trim()
+  $remoteSize = "$(& $adb shell "stat -c %s '$dest/$($_.Name)' 2>/dev/null")".Trim()
   if ($remoteSize -eq "$($_.Length)") { Write-Host "skip $($_.Name) (already on device)"; return }
   Write-Host "push $($_.Name) ($([math]::Round($_.Length / 1MB)) MB)"
   & $adb push $_.FullName "$dest/$($_.Name)"

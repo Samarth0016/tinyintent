@@ -1,3 +1,4 @@
 .cache/
 *.gguf
 results/raw/
+app/modules/*/android/build/

@@ -94,7 +94,7 @@ export default function App() {
         await ensureModel(opts.m, opts.t);
         const r = await parseCommand(text, opts.c);
         setResult(r);
-        console.log(`[tinyintent] parse ${JSON.stringify({ input: text, model: opts.m.id, constrained: opts.c, text: r.text, valid: !r.errors.length, latencyMs: r.latencyMs, promptN: r.timings.prompt_n, cacheN: r.timings.cache_n })}`);
+        console.log(`[tinyintent] parse ${JSON.stringify({ input: text, model: opts.m.id, constrained: opts.c, text: r.text, valid: !r.errors.length, latencyMs: r.latencyMs, timings: r.timings })}`);
         if (opts.exec && r.parsed) {
           const a = await execute(r.parsed);
           setAction(a);
@@ -136,7 +136,8 @@ export default function App() {
             await ensureModel(m, t);
             setStatus(`Benchmarking ${m.label} @ ${t} threads...`);
             const b = await bench();
-            const line = `${m.id} t=${t}: prompt ${b.speedPp.toFixed(1)} tok/s, gen ${b.speedTg.toFixed(1)} tok/s`;
+            console.log(`[tinyintent] bench-raw ${JSON.stringify(b)}`);
+            const line = `${m.id} t=${t}: prompt ${Number(b.speedPp).toFixed(1)} tok/s, gen ${Number(b.speedTg).toFixed(1)} tok/s`;
             setProgress((p) => `${line}\n${p}`);
             console.log(`[tinyintent] bench ${JSON.stringify({ model: m.id, threads: t, pp: b.speedPp, tg: b.speedTg })}`);
           }

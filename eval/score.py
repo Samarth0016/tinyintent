@@ -112,6 +112,10 @@ def main():
         L.append(f"| {s['model']} | {s['mode']} ({s['threads']}t) | {s['size_mb']:.0f} | {s['json']:.1f}% | {s['valid']:.1f}% | "
                  f"{s['intent']:.1f}% | **{s['exact']:.1f}%** | {s['slot_f1']:.1f} | {s['p50'] / 1000:.2f}s | {s['p95'] / 1000:.2f}s | {s['gen_tps']:.1f} |")
 
+    L += ["", "Notes: exact match compares intent + all entities after normalization (lowercase, no punctuation, articles dropped); "
+          "for `unknown` only the intent is compared. Latency is end-to-end per command on the phone with a warm prompt cache. "
+          "Runs were back-to-back over ~2.5 h while charging (Qwen3 -> Qwen2.5-0.5B -> Qwen2.5-1.5B); battery reached ~41 C and Android thermal status 4 "
+          "(observed during the 1.5B runs, earlier runs may also have been throttled), so latencies are pessimistic vs a cool phone. Thread sweep and gotchas: [docs/device.md](../docs/device.md)."]
     L += ["", "## Exact match by test slice", "", "| Model | Decoding | " + " | ".join(TAGS) + " |", "|---|---|" + "---|" * len(TAGS)]
     for s in scores:
         L.append(f"| {s['model']} | {s['mode']} | " + " | ".join(f"{s['per_tag'].get(t, 0):.0f}%" for t in TAGS) + " |")

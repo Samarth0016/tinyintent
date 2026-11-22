@@ -1,0 +1,145 @@
+{"input": "start a 5 minute timer", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 300}}, "tag": "basic"}
+{"input": "timer for 30 seconds", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 30}}, "tag": "basic"}
+{"input": "set a timer for one hour", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 3600}}, "tag": "basic"}
+{"input": "set a 2 hour 15 minute timer", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 8100}}, "tag": "paraphrase"}
+{"input": "countdown 45 seconds", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 45}}, "tag": "paraphrase"}
+{"input": "set a pasta timer for 12 minutes", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 720, "label": "pasta"}}, "tag": "basic"}
+{"input": "can you time 20 minutes for my workout", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 1200, "label": "workout"}}, "tag": "paraphrase"}
+{"input": "half an hour timer please", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 1800}}, "tag": "paraphrase"}
+{"input": "5 minute ka timer laga do", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 300}}, "tag": "hinglish"}
+{"input": "set timr for 3 minuts", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 180}}, "tag": "typo"}
+{"input": "set an alarm for 7 am", "expected": {"intent": "set_alarm", "entities": {"time": "07:00"}}, "tag": "basic"}
+{"input": "wake me up at 5:45", "expected": {"intent": "set_alarm", "entities": {"time": "05:45"}}, "tag": "paraphrase"}
+{"input": "alarm at 10 pm", "expected": {"intent": "set_alarm", "entities": {"time": "22:00"}}, "tag": "basic"}
+{"input": "set an alarm for 6 am every weekday", "expected": {"intent": "set_alarm", "entities": {"time": "06:00", "days": ["mon", "tue", "wed", "thu", "fri"]}}, "tag": "basic"}
+{"input": "alarm for 9:15 on saturday and sunday", "expected": {"intent": "set_alarm", "entities": {"time": "09:15", "days": ["sat", "sun"]}}, "tag": "basic"}
+{"input": "set alarm at 2:30 pm named medicine", "expected": {"intent": "set_alarm", "entities": {"time": "14:30", "label": "medicine"}}, "tag": "basic"}
+{"input": "wake me at noon", "expected": {"intent": "set_alarm", "entities": {"time": "12:00"}}, "tag": "paraphrase"}
+{"input": "kal subah 6 baje ka alarm laga do", "expected": {"intent": "set_alarm", "entities": {"time": "06:00"}}, "tag": "hinglish"}
+{"input": "set an alrm for 8 in the morning", "expected": {"intent": "set_alarm", "entities": {"time": "08:00"}}, "tag": "typo"}
+{"input": "alarm every monday at 7:30 am for standup", "expected": {"intent": "set_alarm", "entities": {"time": "07:30", "label": "standup", "days": ["mon"]}}, "tag": "paraphrase"}
+{"input": "remind me to call dad at 8 pm", "expected": {"intent": "create_reminder", "entities": {"text": "call dad", "time": "20:00"}}, "tag": "basic"}
+{"input": "remind me on friday to pay rent", "expected": {"intent": "create_reminder", "entities": {"text": "pay rent", "date": "friday"}}, "tag": "basic"}
+{"input": "remind me in 30 minutes to take the clothes out", "expected": {"intent": "create_reminder", "entities": {"text": "take the clothes out", "after_seconds": 1800}}, "tag": "basic"}
+{"input": "remind me tomorrow morning at 9 to submit the report", "expected": {"intent": "create_reminder", "entities": {"text": "submit the report", "date": "tomorrow", "time": "09:00"}}, "tag": "paraphrase"}
+{"input": "don't let me forget to water the plants today at 6pm", "expected": {"intent": "create_reminder", "entities": {"text": "water the plants", "date": "today", "time": "18:00"}}, "tag": "paraphrase"}
+{"input": "set a reminder for my dentist appointment on monday at 11 am", "expected": {"intent": "create_reminder", "entities": {"text": "dentist appointment", "date": "monday", "time": "11:00"}}, "tag": "basic"}
+{"input": "remind me in an hour to check the oven", "expected": {"intent": "create_reminder", "entities": {"text": "check the oven", "after_seconds": 3600}}, "tag": "basic"}
+{"input": "remind me to renew my passport", "expected": {"intent": "create_reminder", "entities": {"text": "renew my passport"}}, "tag": "basic"}
+{"input": "mujhe shaam 7 baje gym jaana yaad dilana", "expected": {"intent": "create_reminder", "entities": {"text": "gym jaana", "time": "19:00"}}, "tag": "hinglish"}
+{"input": "remnd me to buy eggs tomorow", "expected": {"intent": "create_reminder", "entities": {"text": "buy eggs", "date": "tomorrow"}}, "tag": "typo"}
+{"input": "text mom I'm running late", "expected": {"intent": "send_message", "entities": {"contact": "mom", "text": "I'm running late"}}, "tag": "basic"}
+{"input": "send a whatsapp to Rahul saying happy birthday", "expected": {"intent": "send_message", "entities": {"contact": "Rahul", "text": "happy birthday", "app": "whatsapp"}}, "tag": "basic"}
+{"input": "message Anjali that the meeting is moved to 4", "expected": {"intent": "send_message", "entities": {"contact": "Anjali", "text": "the meeting is moved to 4"}}, "tag": "basic"}
+{"input": "send an sms to dad saying call me back", "expected": {"intent": "send_message", "entities": {"contact": "dad", "text": "call me back", "app": "sms"}}, "tag": "basic"}
+{"input": "tell Vikram I'll reach by 9", "expected": {"intent": "send_message", "entities": {"contact": "Vikram", "text": "I'll reach by 9"}}, "tag": "paraphrase"}
+{"input": "whatsapp Neha are we still on for dinner", "expected": {"intent": "send_message", "entities": {"contact": "Neha", "text": "are we still on for dinner", "app": "whatsapp"}}, "tag": "paraphrase"}
+{"input": "can you send boss a message saying I'm sick today", "expected": {"intent": "send_message", "entities": {"contact": "boss", "text": "I'm sick today"}}, "tag": "paraphrase"}
+{"input": "rahul ko message karo ki main late hoon", "expected": {"intent": "send_message", "entities": {"contact": "rahul", "text": "main late hoon"}}, "tag": "hinglish"}
+{"input": "txt sam ok see you soon", "expected": {"intent": "send_message", "entities": {"contact": "sam", "text": "ok see you soon"}}, "tag": "typo"}
+{"input": "send a message to Kavya on whatsapp: thanks for the gift", "expected": {"intent": "send_message", "entities": {"contact": "Kavya", "text": "thanks for the gift", "app": "whatsapp"}}, "tag": "basic"}
+{"input": "call mom", "expected": {"intent": "call_contact", "entities": {"contact": "mom"}}, "tag": "basic"}
+{"input": "phone Arjun", "expected": {"intent": "call_contact", "entities": {"contact": "Arjun"}}, "tag": "basic"}
+{"input": "give a call to the office", "expected": {"intent": "call_contact", "entities": {"contact": "office"}}, "tag": "paraphrase"}
+{"input": "dial dad", "expected": {"intent": "call_contact", "entities": {"contact": "dad"}}, "tag": "basic"}
+{"input": "can you ring Sneha for me", "expected": {"intent": "call_contact", "entities": {"contact": "Sneha"}}, "tag": "paraphrase"}
+{"input": "mummy ko call karo", "expected": {"intent": "call_contact", "entities": {"contact": "mummy"}}, "tag": "hinglish"}
+{"input": "cal rohit", "expected": {"intent": "call_contact", "entities": {"contact": "rohit"}}, "tag": "typo"}
+{"input": "no video call, just call grandma", "expected": {"intent": "call_contact", "entities": {"contact": "grandma"}}, "tag": "paraphrase"}
+{"input": "call my brother", "expected": {"intent": "call_contact", "entities": {"contact": "brother"}}, "tag": "basic"}
+{"input": "please call doctor sharma", "expected": {"intent": "call_contact", "entities": {"contact": "doctor sharma"}}, "tag": "basic"}
+{"input": "play lofi beats on youtube", "expected": {"intent": "play_media", "entities": {"query": "lofi beats", "app": "youtube"}}, "tag": "basic"}
+{"input": "play shape of you", "expected": {"intent": "play_media", "entities": {"query": "shape of you"}}, "tag": "basic"}
+{"input": "put on some relaxing piano music", "expected": {"intent": "play_media", "entities": {"query": "relaxing piano music"}}, "tag": "paraphrase"}
+{"input": "play the latest episode of the joe rogan podcast on spotify", "expected": {"intent": "play_media", "entities": {"query": "latest episode of the joe rogan podcast", "app": "spotify"}}, "tag": "basic"}
+{"input": "i want to watch cricket highlights on youtube", "expected": {"intent": "play_media", "entities": {"query": "cricket highlights", "app": "youtube"}}, "tag": "paraphrase"}
+{"input": "youtube pe kishore kumar ke gaane chalao", "expected": {"intent": "play_media", "entities": {"query": "kishore kumar ke gaane", "app": "youtube"}}, "tag": "hinglish"}
+{"input": "ply despacito on spotfy", "expected": {"intent": "play_media", "entities": {"query": "despacito", "app": "spotify"}}, "tag": "typo"}
+{"input": "play taylor swift", "expected": {"intent": "play_media", "entities": {"query": "taylor swift"}}, "tag": "basic"}
+{"input": "start my workout playlist on spotify", "expected": {"intent": "play_media", "entities": {"query": "workout playlist", "app": "spotify"}}, "tag": "paraphrase"}
+{"input": "play a video on how to tie a tie", "expected": {"intent": "play_media", "entities": {"query": "how to tie a tie"}}, "tag": "paraphrase"}
+{"input": "open whatsapp", "expected": {"intent": "open_app", "entities": {"app": "whatsapp"}}, "tag": "basic"}
+{"input": "launch the camera", "expected": {"intent": "open_app", "entities": {"app": "camera"}}, "tag": "basic"}
+{"input": "open google maps", "expected": {"intent": "open_app", "entities": {"app": "google maps"}}, "tag": "basic"}
+{"input": "start instagram", "expected": {"intent": "open_app", "entities": {"app": "instagram"}}, "tag": "basic"}
+{"input": "can you open the calculator", "expected": {"intent": "open_app", "entities": {"app": "calculator"}}, "tag": "paraphrase"}
+{"input": "open my gallery", "expected": {"intent": "open_app", "entities": {"app": "gallery"}}, "tag": "basic"}
+{"input": "chrome kholo", "expected": {"intent": "open_app", "entities": {"app": "chrome"}}, "tag": "hinglish"}
+{"input": "opn youtub", "expected": {"intent": "open_app", "entities": {"app": "youtube"}}, "tag": "typo"}
+{"input": "go to the play store", "expected": {"intent": "open_app", "entities": {"app": "play store"}}, "tag": "paraphrase"}
+{"input": "open clock app", "expected": {"intent": "open_app", "entities": {"app": "clock"}}, "tag": "basic"}
+{"input": "turn on the flashlight", "expected": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "basic"}
+{"input": "torch on", "expected": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "basic"}
+{"input": "switch off the flashlight", "expected": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "basic"}
+{"input": "it's too dark, give me some light", "expected": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "paraphrase"}
+{"input": "torch band karo", "expected": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "hinglish"}
+{"input": "flashlite on", "expected": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "typo"}
+{"input": "kill the torch", "expected": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "paraphrase"}
+{"input": "turn the volume up", "expected": {"intent": "set_volume", "entities": {"action": "up"}}, "tag": "basic"}
+{"input": "lower the volume", "expected": {"intent": "set_volume", "entities": {"action": "down"}}, "tag": "basic"}
+{"input": "mute the phone", "expected": {"intent": "set_volume", "entities": {"action": "mute"}}, "tag": "basic"}
+{"input": "set volume to 70", "expected": {"intent": "set_volume", "entities": {"action": "set", "level": 70}}, "tag": "basic"}
+{"input": "unmute", "expected": {"intent": "set_volume", "entities": {"action": "unmute"}}, "tag": "basic"}
+{"input": "make it louder", "expected": {"intent": "set_volume", "entities": {"action": "up"}}, "tag": "paraphrase"}
+{"input": "volume kam karo", "expected": {"intent": "set_volume", "entities": {"action": "down"}}, "tag": "hinglish"}
+{"input": "volum to max", "expected": {"intent": "set_volume", "entities": {"action": "set", "level": 100}}, "tag": "typo"}
+{"input": "turn on bluetooth", "expected": {"intent": "open_setting", "entities": {"setting": "bluetooth"}}, "tag": "basic"}
+{"input": "open wifi settings", "expected": {"intent": "open_setting", "entities": {"setting": "wifi"}}, "tag": "basic"}
+{"input": "enable airplane mode", "expected": {"intent": "open_setting", "entities": {"setting": "airplane_mode"}}, "tag": "basic"}
+{"input": "turn off mobile data", "expected": {"intent": "open_setting", "entities": {"setting": "mobile_data"}}, "tag": "basic"}
+{"input": "show me battery usage", "expected": {"intent": "open_setting", "entities": {"setting": "battery"}}, "tag": "paraphrase"}
+{"input": "i want to change the screen brightness", "expected": {"intent": "open_setting", "entities": {"setting": "display"}}, "tag": "paraphrase"}
+{"input": "turn on location", "expected": {"intent": "open_setting", "entities": {"setting": "location"}}, "tag": "basic"}
+{"input": "wifi band karo", "expected": {"intent": "open_setting", "entities": {"setting": "wifi"}}, "tag": "hinglish"}
+{"input": "how much storage is left on my phone", "expected": {"intent": "open_setting", "entities": {"setting": "storage"}}, "tag": "paraphrase"}
+{"input": "notification setings", "expected": {"intent": "open_setting", "entities": {"setting": "notifications"}}, "tag": "typo"}
+{"input": "search for cheap flights to goa", "expected": {"intent": "web_search", "entities": {"query": "cheap flights to goa"}}, "tag": "basic"}
+{"input": "what's the weather in delhi", "expected": {"intent": "web_search", "entities": {"query": "what's the weather in delhi"}}, "tag": "basic"}
+{"input": "google best biryani near me", "expected": {"intent": "web_search", "entities": {"query": "best biryani near me"}}, "tag": "basic"}
+{"input": "how tall is mount everest", "expected": {"intent": "web_search", "entities": {"query": "how tall is mount everest"}}, "tag": "basic"}
+{"input": "look up the meaning of serendipity", "expected": {"intent": "web_search", "entities": {"query": "meaning of serendipity"}}, "tag": "paraphrase"}
+{"input": "who is the prime minister of japan", "expected": {"intent": "web_search", "entities": {"query": "who is the prime minister of japan"}}, "tag": "basic"}
+{"input": "latest news on the stock market", "expected": {"intent": "web_search", "entities": {"query": "latest news on the stock market"}}, "tag": "paraphrase"}
+{"input": "iphone 16 ka price search karo", "expected": {"intent": "web_search", "entities": {"query": "iphone 16 ka price"}}, "tag": "hinglish"}
+{"input": "serch how to make dosa", "expected": {"intent": "web_search", "entities": {"query": "how to make dosa"}}, "tag": "typo"}
+{"input": "will it rain tomorrow in mumbai", "expected": {"intent": "web_search", "entities": {"query": "will it rain tomorrow in mumbai"}}, "tag": "paraphrase"}
+{"input": "navigate to india gate", "expected": {"intent": "navigate", "entities": {"destination": "india gate"}}, "tag": "basic"}
+{"input": "directions to the nearest petrol pump", "expected": {"intent": "navigate", "entities": {"destination": "nearest petrol pump"}}, "tag": "basic"}
+{"input": "how do i walk to the metro station", "expected": {"intent": "navigate", "entities": {"destination": "metro station", "mode": "walking"}}, "tag": "paraphrase"}
+{"input": "drive me home", "expected": {"intent": "navigate", "entities": {"destination": "home", "mode": "driving"}}, "tag": "paraphrase"}
+{"input": "get me to connaught place by bus", "expected": {"intent": "navigate", "entities": {"destination": "connaught place", "mode": "transit"}}, "tag": "paraphrase"}
+{"input": "route to work", "expected": {"intent": "navigate", "entities": {"destination": "work"}}, "tag": "basic"}
+{"input": "cycle route to the lake", "expected": {"intent": "navigate", "entities": {"destination": "lake", "mode": "bicycling"}}, "tag": "basic"}
+{"input": "railway station ka rasta dikhao", "expected": {"intent": "navigate", "entities": {"destination": "railway station"}}, "tag": "hinglish"}
+{"input": "navigat to phoenix mall", "expected": {"intent": "navigate", "entities": {"destination": "phoenix mall"}}, "tag": "typo"}
+{"input": "show me the way to the hospital", "expected": {"intent": "navigate", "entities": {"destination": "hospital"}}, "tag": "paraphrase"}
+{"input": "note down the wifi password is sunflower42", "expected": {"intent": "add_note", "entities": {"text": "the wifi password is sunflower42"}}, "tag": "basic"}
+{"input": "add a note: buy batteries and bulbs", "expected": {"intent": "add_note", "entities": {"text": "buy batteries and bulbs"}}, "tag": "basic"}
+{"input": "take a note that the car service is due in march", "expected": {"intent": "add_note", "entities": {"text": "the car service is due in march"}}, "tag": "basic"}
+{"input": "write this down parking spot B12", "expected": {"intent": "add_note", "entities": {"text": "parking spot B12"}}, "tag": "paraphrase"}
+{"input": "save a note idea for a blog post about tiny models", "expected": {"intent": "add_note", "entities": {"text": "idea for a blog post about tiny models"}}, "tag": "basic"}
+{"input": "jot down locker code 4471", "expected": {"intent": "add_note", "entities": {"text": "locker code 4471"}}, "tag": "paraphrase"}
+{"input": "note karo kal doodh lana hai", "expected": {"intent": "add_note", "entities": {"text": "kal doodh lana hai"}}, "tag": "hinglish"}
+{"input": "ad a note meeting notes from today were good", "expected": {"intent": "add_note", "entities": {"text": "meeting notes from today were good"}}, "tag": "typo"}
+{"input": "remember that my locker is number 17", "expected": {"intent": "add_note", "entities": {"text": "my locker is number 17"}}, "tag": "paraphrase"}
+{"input": "add note gift ideas for mom: scarf, book", "expected": {"intent": "add_note", "entities": {"text": "gift ideas for mom: scarf, book"}}, "tag": "basic"}
+{"input": "what's up", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos"}
+{"input": "order a large pizza from dominos", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "book an uber to the office", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "turn on the living room lights", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "pay 500 rupees to rahul", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "asdfgh jkl", "expected": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos"}
+{"input": "set a timer", "expected": {"intent": "unknown", "entities": {"reason": "missing duration"}}, "tag": "ambiguous"}
+{"input": "call", "expected": {"intent": "unknown", "entities": {"reason": "missing contact"}}, "tag": "ambiguous"}
+{"input": "send a message", "expected": {"intent": "unknown", "entities": {"reason": "missing contact and text"}}, "tag": "ambiguous"}
+{"input": "tell me a joke", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos"}
+{"input": "i love you", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos"}
+{"input": "transfer 2000 to my savings account", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "set the ac to 24 degrees", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "thank you", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos"}
+{"input": "book a movie ticket for tonight", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "kya haal hai", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "hinglish"}
+{"input": "remind me", "expected": {"intent": "unknown", "entities": {"reason": "missing reminder text"}}, "tag": "ambiguous"}
+{"input": "play", "expected": {"intent": "unknown", "entities": {"reason": "missing query"}}, "tag": "ambiguous"}
+{"input": "lock the front door", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos"}
+{"input": "qwerty blah blah", "expected": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos"}

@@ -1,0 +1,21 @@
+import { NativeModule, requireNativeModule } from 'expo';
+
+export type ContactMatch = { name: string; number: string };
+
+declare class TinyIntentActionsModule extends NativeModule<{}> {
+  externalFilesDir(): string;
+  setTimer(seconds: number, label: string | null, skipUi: boolean): void;
+  /** days: java.util.Calendar constants, SUNDAY=1 .. SATURDAY=7 */
+  setAlarm(hour: number, minute: number, label: string | null, days: number[] | null, skipUi: boolean): void;
+  insertCalendarEvent(title: string, beginMs: number, allDay: boolean): void;
+  setTorch(on: boolean): void;
+  launchApp(name: string): string | null;
+  /** returns the resulting media volume in percent */
+  setVolume(action: string, level: number): number;
+  openSettings(action: string): void;
+  findContact(name: string): ContactMatch | null;
+  writeFile(relativePath: string, content: string, append: boolean): string;
+  listFiles(relativeDir: string): { name: string; size: number }[];
+}
+
+export default requireNativeModule<TinyIntentActionsModule>('TinyIntentActions');

@@ -172,10 +172,27 @@ test('unknown reasons become sentences', () => {
     const l = d('unknown', { reason: r }).layout;
     return l.kind === 'unknown' ? l.reason : null;
   };
-  assert.equal(reason('unsupported'), 'I can’t do that on this phone yet.');
+  assert.equal(reason('unsupported task'), 'I can’t do that on this phone yet.');
   assert.equal(reason('payments are not supported'), 'I can’t do that on this phone yet.');
   assert.equal(reason('missing info'), 'Tell me who or when, and try again.');
-  assert.equal(reason('gibberish'), 'I can’t do that on this phone yet.');
+  assert.equal(reason('gibberish'), 'Try saying it another way.');
+});
+
+test('the research schema’s reason enum: missing info shows how to say the whole command', () => {
+  const both = (r: string) => {
+    const s = d('unknown', { reason: r });
+    return [s.spoken, s.layout.kind === 'unknown' ? s.layout.reason : null];
+  };
+  assert.deepEqual(both('missing duration'), ['I need a little more to do that.', 'Say how long, like “set a timer for 5 minutes”.']);
+  assert.deepEqual(both('missing time'), ['I need a little more to do that.', 'Say a time, like “wake me up at 7 am”.']);
+  assert.deepEqual(both('missing text'), ['I need a little more to do that.', 'Say the message too, like “text Mom I’m on my way”.']);
+  assert.deepEqual(both('missing contact'), ['I need a little more to do that.', 'Say who, like “call Mom”.']);
+  assert.deepEqual(both('missing query'), ['I need a little more to do that.', 'Say what to look for, like “play lofi beats”.']);
+  assert.deepEqual(both('missing app'), ['I need a little more to do that.', 'Say which app, like “open WhatsApp”.']);
+  assert.deepEqual(both('missing destination'), ['I need a little more to do that.', 'Say where, like “directions to Pune Station”.']);
+  assert.deepEqual(both('gibberish'), ['Sorry, I didn’t catch that.', 'Try saying it another way.']);
+  assert.deepEqual(both('chit-chat'), ['Sorry, I can’t help with that yet.', 'I do phone actions, like timers, messages and directions.']);
+  assert.deepEqual(both('unsupported task'), ['Sorry, I can’t help with that yet.', 'I can’t do that on this phone yet.']);
 });
 
 test('places and contacts are title-cased, small words stay lower', () => {

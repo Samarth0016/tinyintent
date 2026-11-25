@@ -74,12 +74,29 @@ export function nameCase(s: string): string {
     .join(' ');
 }
 
-/** The model's short `reason` for `unknown`, as something a person would say. */
-export function unknownReason(raw: string): string {
-  const r = raw.toLowerCase();
-  if (/chit|chat|small talk|greet|joke|opinion/.test(r)) return 'I do phone actions, like timers, messages and directions.';
-  if (/missing|unclear|ambiguous|incomplete|which|who|when/.test(r)) return 'Tell me who or when, and try again.';
-  return 'I can’t do that on this phone yet.';
+const MISSING: Record<string, string> = {
+  'missing duration': 'Say how long, like “set a timer for 5 minutes”.',
+  'missing time': 'Say a time, like “wake me up at 7 am”.',
+  'missing text': 'Say the message too, like “text Mom I’m on my way”.',
+  'missing contact': 'Say who, like “call Mom”.',
+  'missing query': 'Say what to look for, like “play lofi beats”.',
+  'missing app': 'Say which app, like “open WhatsApp”.',
+  'missing destination': 'Say where, like “directions to Pune Station”.',
+};
+
+/**
+ * The model's `reason` for `unknown` (an enum in the research schema: chit-chat, unsupported task,
+ * gibberish, missing <entity>) as what the assistant says and shows. The app is single-turn, so a
+ * missing-info answer shows how to say the whole command again.
+ */
+export function unknownCopy(raw: string): { spoken: string; reason: string } {
+  const r = raw.toLowerCase().trim();
+  if (MISSING[r]) return { spoken: 'I need a little more to do that.', reason: MISSING[r] };
+  if (/gibberish|unclear speech|nonsense/.test(r)) return { spoken: 'Sorry, I didn’t catch that.', reason: 'Try saying it another way.' };
+  const spoken = 'Sorry, I can’t help with that yet.';
+  if (/chit|chat|small talk|greet|joke|opinion/.test(r)) return { spoken, reason: 'I do phone actions, like timers, messages and directions.' };
+  if (/missing|unclear|ambiguous|incomplete|which|who|when/.test(r)) return { spoken, reason: 'Tell me who or when, and try again.' };
+  return { spoken, reason: 'I can’t do that on this phone yet.' };
 }
 
 export function durationWords(seconds: number): string {
@@ -283,14 +300,10 @@ function body(intent: string, e: E, action: ActionResult | null, now: Date): Bod
         spoken: 'Saved to your notes.',
         layout: { kind: 'note', text: e.text },
       };
-    default:
-      return {
-        tone: 'neutral',
-        glyph: 'unknown',
-        app: 'TinyIntent',
-        spoken: 'Sorry, I can’t help with that yet.',
-        layout: { kind: 'unknown', reason: unknownReason(String(e.reason ?? '')) },
-      };
+    default: {
+      const u = unknownCopy(String(e.reason ?? ''));
+      return { tone: 'neutral', glyph: 'unknown', app: 'TinyIntent', spoken: u.spoken, layout: { kind: 'unknown', reason: u.reason } };
+    }
   }
 }
 

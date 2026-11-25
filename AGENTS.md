@@ -10,7 +10,16 @@ Expo/React Native specifics live in `app/AGENTS.md`.
   (`npx expo prebuild --platform android` first if `app/android` is missing.)
 - Push models: `powershell -File scripts\push_models.ps1`
 - Drive the app: `/usr/bin/bash scripts/ti.sh parse|eval|bench ...` (must be Git Bash's `/usr/bin/bash`; plain `bash` is WSL)
-- Score: `powershell -File scripts\pull_results.ps1` -> `results/baseline.md`
+- Score: `powershell -File scripts\pull_results.ps1` -> `results/baseline.md` (or `python eval/score.py` on already-pulled files)
+- Fine-tuning data: `python data/gen/check_slots.py` (must print all ok) then `python data/gen/generate.py` (seed 7, deterministic)
+  -> `data/{train,val,pilot}.jsonl`, `data/finetune/*.jsonl`, `data/stats.md`. Labelling policy: `data/README.md`.
+
+## Data rules
+- English only. Held-out tests: `data/test.jsonl` (v1) + `data/test_hard.jsonl`; never train on them. The generator
+  drops anything that equals or nearly equals a test input.
+- Fine-tune targets are compact JSON (`separators=(",", ":")`) with entities in schema order; system prompt = `finetune_system`
+  in `schema/intents.json`. After editing the schema or tests, run `python schema/build.py` again.
+- `transformers` fails to import on this PC (sklearn/numpy binary mismatch); use the `tokenizers` package for token counts.
 
 ## Gotchas
 - adb from Git Bash needs `MSYS_NO_PATHCONV=1` for `/sdcard/...` paths.

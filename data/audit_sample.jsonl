@@ -1,0 +1,200 @@
+{"input": "remind me to move the car tomorrow morning at 8:30", "output": {"intent": "create_reminder", "entities": {"text": "move the car", "date": "tomorrow", "time": "08:30"}}, "tag": "basic", "source": "create_reminder:37"}
+{"input": "monday to friday at 5:45 p.m., wake me up", "output": {"intent": "set_alarm", "entities": {"time": "17:45", "days": ["mon", "tue", "wed", "thu", "fri"]}}, "tag": "paraphrase", "source": "set_alarm:38"}
+{"input": "hi tell fatima that i left my charger at your place", "output": {"intent": "send_message", "entities": {"contact": "fatima", "text": "i left my charger at your place"}}, "tag": "paraphrase", "source": "send_message:9"}
+{"input": "keep a note that book recommendations: atomic habits, deep work", "output": {"intent": "add_note", "entities": {"text": "book recommendations: atomic habits, deep work"}}, "tag": "paraphrase", "source": "add_note:19"}
+{"input": "go to camera pls", "output": {"intent": "open_app", "entities": {"app": "camera"}}, "tag": "paraphrase", "source": "open_app:4"}
+{"input": "Remind me at 11:15 a.m. to finish the slides", "output": {"intent": "create_reminder", "entities": {"text": "finish the slides", "time": "11:15"}}, "tag": "basic", "source": "create_reminder:30"}
+{"input": "time a couple of hours", "output": {"intent": "set_timer", "entities": {"duration_seconds": 7200}}, "tag": "basic", "source": "set_timer:17"}
+{"input": "start timing 1 hour", "output": {"intent": "set_timer", "entities": {"duration_seconds": 3600}}, "tag": "basic", "source": "set_timer:25"}
+{"input": "alarm 6am", "output": {"intent": "set_alarm", "entities": {"time": "06:00"}}, "tag": "basic", "source": "set_alarm:18"}
+{"input": "remind me at 11am to pick up the dry cleaning", "output": {"intent": "create_reminder", "entities": {"text": "pick up the dry cleaning", "time": "11:00"}}, "tag": "basic", "source": "create_reminder:30"}
+{"input": "rtyui", "output": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos", "source": "gibberish:0"}
+{"input": "could you please switch off the torch", "output": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "basic", "source": "flashlight:60"}
+{"input": "you're the best lol", "output": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "source": "chitchat:3"}
+{"input": "whatsapp Rajesh", "output": {"intent": "unknown", "entities": {"reason": "missing text"}}, "tag": "ambiguous", "source": "missing:54"}
+{"input": "let's open amazon", "output": {"intent": "open_app", "entities": {"app": "amazon"}}, "tag": "paraphrase", "source": "open_app:22"}
+{"input": "ok, start an one hour timer pls.", "output": {"intent": "set_timer", "entities": {"duration_seconds": 3600}}, "tag": "basic", "source": "set_timer:6"}
+{"input": "would you open the bluetooth menu", "output": {"intent": "open_setting", "entities": {"setting": "bluetooth"}}, "tag": "basic", "source": "open_setting:118"}
+{"input": "get me info on the world cup schedule", "output": {"intent": "web_search", "entities": {"query": "world cup schedule"}}, "tag": "paraphrase", "source": "web_search:18"}
+{"input": "would you get me info on best laptops under 60000", "output": {"intent": "web_search", "entities": {"query": "best laptops under 60000"}}, "tag": "paraphrase", "source": "web_search:18"}
+{"input": "enable wifi.", "output": {"intent": "open_setting", "entities": {"setting": "wifi"}}, "tag": "basic", "source": "open_setting:3"}
+{"input": "call my front desk back for me", "output": {"intent": "call_contact", "entities": {"contact": "front desk"}}, "tag": "paraphrase", "source": "call_contact:18"}
+{"input": "whatsapp aditya can you bring a jacket?", "output": {"intent": "send_message", "entities": {"contact": "aditya", "text": "can you bring a jacket?", "app": "whatsapp"}}, "tag": "basic", "source": "send_message:22"}
+{"input": "disable flight mode", "output": {"intent": "open_setting", "entities": {"setting": "airplane_mode"}}, "tag": "basic", "source": "open_setting:74"}
+{"input": "put on how i built this", "output": {"intent": "play_media", "entities": {"query": "how i built this"}}, "tag": "basic", "source": "play_media:14"}
+{"input": "send a whatsapp to arjun reddy saying are you coming to the party", "output": {"intent": "send_message", "entities": {"contact": "arjun reddy", "text": "are you coming to the party", "app": "whatsapp"}}, "tag": "basic", "source": "send_message:24"}
+{"input": "how much space is left", "output": {"intent": "open_setting", "entities": {"setting": "storage"}}, "tag": "paraphrase", "source": "open_setting:95"}
+{"input": "set an alarm for six fifty-five in the morning", "output": {"intent": "set_alarm", "entities": {"time": "06:55"}}, "tag": "basic", "source": "set_alarm:24"}
+{"input": "play birds chirping", "output": {"intent": "play_media", "entities": {"query": "birds chirping"}}, "tag": "basic", "source": "play_media:11"}
+{"input": "add a note: my shoe size is 9", "output": {"intent": "add_note", "entities": {"text": "my shoe size is 9"}}, "tag": "basic", "source": "add_note:5"}
+{"input": "get the flashlight on now.", "output": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "paraphrase", "source": "flashlight:39"}
+{"input": "timer: thirty five minuts", "output": {"intent": "set_timer", "entities": {"duration_seconds": 2100}}, "tag": "typo", "source": "set_timer:27"}
+{"input": "Facetime Ethan", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:57"}
+{"input": "enable 5g", "output": {"intent": "open_setting", "entities": {"setting": "mobile_data"}}, "tag": "paraphrase", "source": "open_setting:150"}
+{"input": "okay buy headphones on myntra", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:36"}
+{"input": "could you please write to aarav: the door is unlocked", "output": {"intent": "send_message", "entities": {"contact": "aarav", "text": "the door is unlocked"}}, "tag": "paraphrase", "source": "send_message:16"}
+{"input": "go ahead and set a seventy five second timer quickly", "output": {"intent": "set_timer", "entities": {"duration_seconds": 75}}, "tag": "basic", "source": "set_timer:5"}
+{"input": "look it up", "output": {"intent": "unknown", "entities": {"reason": "missing query"}}, "tag": "ambiguous", "source": "missing:80"}
+{"input": "Find me python list comprehension", "output": {"intent": "web_search", "entities": {"query": "python list comprehension"}}, "tag": "basic", "source": "web_search:9"}
+{"input": "flash light on", "output": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "basic", "source": "flashlight:38"}
+{"input": "i need to be up at 4.20 pm every working day", "output": {"intent": "set_alarm", "entities": {"time": "16:20", "days": ["mon", "tue", "wed", "thu", "fri"]}}, "tag": "paraphrase", "source": "set_alarm:41"}
+{"input": "alarm at 10 AM for the interview", "output": {"intent": "set_alarm", "entities": {"time": "10:00", "label": "interview"}}, "tag": "basic", "source": "set_alarm:47"}
+{"input": "okay place a call for me", "output": {"intent": "unknown", "entities": {"reason": "missing contact"}}, "tag": "ambiguous", "source": "missing:61"}
+{"input": "driving directions to the market", "output": {"intent": "navigate", "entities": {"destination": "market", "mode": "driving"}}, "tag": "basic", "source": "navigate:25"}
+{"input": "Start playing nice music", "output": {"intent": "play_media", "entities": {"query": "nice music"}}, "tag": "basic", "source": "play_media:32"}
+{"input": "i want you to create a note: the house tax is due in march", "output": {"intent": "add_note", "entities": {"text": "the house tax is due in march"}}, "tag": "basic", "source": "add_note:14"}
+{"input": "hey can you book a bike taxi", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:40"}
+{"input": "sunrise time tomorrow", "output": {"intent": "web_search", "entities": {"query": "sunrise time tomorrow"}}, "tag": "basic", "source": "web_search:26"}
+{"input": "clean my room", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:86"}
+{"input": "Can you open camera", "output": {"intent": "open_app", "entities": {"app": "camera"}}, "tag": "paraphrase", "source": "open_app:15"}
+{"input": "Open linkedin", "output": {"intent": "open_app", "entities": {"app": "linkedin"}}, "tag": "basic", "source": "open_app:0"}
+{"input": "wak me up at 9 pm thanks", "output": {"intent": "set_alarm", "entities": {"time": "21:00"}}, "tag": "typo", "source": "set_alarm:4"}
+{"input": "give manager a ring quickly", "output": {"intent": "call_contact", "entities": {"contact": "manager"}}, "tag": "paraphrase", "source": "call_contact:21"}
+{"input": "Show me how to get to the Apple Store", "output": {"intent": "navigate", "entities": {"destination": "Apple Store"}}, "tag": "paraphrase", "source": "navigate:15"}
+{"input": "turn on the porch lights", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:0"}
+{"input": "please count down 3 minutes now", "output": {"intent": "set_timer", "entities": {"duration_seconds": 180}}, "tag": "basic", "source": "set_timer:12"}
+{"input": "are you sinngle lol", "output": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "typo", "source": "chitchat:3"}
+{"input": "Quickly watch a python tutorial", "output": {"intent": "play_media", "entities": {"query": "python tutorial"}}, "tag": "basic", "source": "play_media:15"}
+{"input": "send a message to Emma", "output": {"intent": "unknown", "entities": {"reason": "missing text"}}, "tag": "ambiguous", "source": "missing:53"}
+{"input": "let driver know that be there in 5", "output": {"intent": "send_message", "entities": {"contact": "driver", "text": "be there in 5"}}, "tag": "paraphrase", "source": "send_message:11"}
+{"input": "at quarter to eleven a.m. today remind me to read a chapter of my book", "output": {"intent": "create_reminder", "entities": {"text": "read a chapter of my book", "date": "today", "time": "10:45"}}, "tag": "paraphrase", "source": "create_reminder:38"}
+{"input": "could you add to my notes the train coach is b3", "output": {"intent": "add_note", "entities": {"text": "the train coach is b3"}}, "tag": "paraphrase", "source": "add_note:16"}
+{"input": "give me a compiment", "output": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "typo", "source": "chitchat:0"}
+{"input": "recharge my phone for 200 rupees.", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:26"}
+{"input": "join a wii network", "output": {"intent": "open_setting", "entities": {"setting": "wifi"}}, "tag": "typo", "source": "open_setting:113"}
+{"input": "call girlfriend for me", "output": {"intent": "call_contact", "entities": {"contact": "girlfriend"}}, "tag": "basic", "source": "call_contact:23"}
+{"input": "nvaigate to the nearest vet by bike", "output": {"intent": "navigate", "entities": {"destination": "nearest vet", "mode": "bicycling"}}, "tag": "typo", "source": "navigate:51"}
+{"input": "msg anita i'll pick up the kids", "output": {"intent": "send_message", "entities": {"contact": "anita", "text": "i'll pick up the kids"}}, "tag": "basic", "source": "send_message:17"}
+{"input": "New note: lent 500 rupees to Rohan", "output": {"intent": "add_note", "entities": {"text": "lent 500 rupees to Rohan"}}, "tag": "basic", "source": "add_note:15"}
+{"input": "send zoe a text saying on the way 10 mins", "output": {"intent": "send_message", "entities": {"contact": "zoe", "text": "on the way 10 mins"}}, "tag": "basic", "source": "send_message:3"}
+{"input": "navigate to the food court", "output": {"intent": "navigate", "entities": {"destination": "food court"}}, "tag": "basic", "source": "navigate:0"}
+{"input": "could you set an alarm for tomorrow", "output": {"intent": "unknown", "entities": {"reason": "missing time"}}, "tag": "ambiguous", "source": "missing:22"}
+{"input": "bbbbbb", "output": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos", "source": "gibberish:0"}
+{"input": "start a tea timer for 1 minute", "output": {"intent": "set_timer", "entities": {"duration_seconds": 60, "label": "tea"}}, "tag": "basic", "source": "set_timer:39"}
+{"input": "could you please remind me to drop off the package tmrw.", "output": {"intent": "create_reminder", "entities": {"text": "drop off the package", "date": "tomorrow"}}, "tag": "basic", "source": "create_reminder:23"}
+{"input": "Whatsapp Yash what's the plan for tonight?", "output": {"intent": "send_message", "entities": {"contact": "Yash", "text": "what's the plan for tonight?", "app": "whatsapp"}}, "tag": "basic", "source": "send_message:22"}
+{"input": "could you please call vikram back pls", "output": {"intent": "call_contact", "entities": {"contact": "vikram"}}, "tag": "paraphrase", "source": "call_contact:18"}
+{"input": "please set an alarm for midnight everyday called interview", "output": {"intent": "set_alarm", "entities": {"time": "00:00", "label": "interview", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}}, "tag": "basic", "source": "set_alarm:53"}
+{"input": "put on something by beyonce", "output": {"intent": "play_media", "entities": {"query": "something by beyonce"}}, "tag": "basic", "source": "play_media:30"}
+{"input": "Could you please order dosa from bigbasket", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:33"}
+{"input": "strat the timer thanks", "output": {"intent": "unknown", "entities": {"reason": "missing duration"}}, "tag": "typo", "source": "missing:11"}
+{"input": "book a doctor's appointment now", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:52"}
+{"input": "can you find the best time to visit kerala", "output": {"intent": "web_search", "entities": {"query": "best time to visit kerala"}}, "tag": "basic", "source": "web_search:4"}
+{"input": "remnd me at eight o'clock am to pick up neha from the station", "output": {"intent": "create_reminder", "entities": {"text": "pick up neha from the station", "time": "08:00"}}, "tag": "typo", "source": "create_reminder:30"}
+{"input": "can you look up the score of the india match", "output": {"intent": "web_search", "entities": {"query": "score of the india match"}}, "tag": "paraphrase", "source": "web_search:7"}
+{"input": "set an alarm for 8:30 tonight", "output": {"intent": "set_alarm", "entities": {"time": "20:30"}}, "tag": "basic", "source": "set_alarm:30"}
+{"input": "add a reminder today to meditate for ten minutes", "output": {"intent": "create_reminder", "entities": {"text": "meditate for ten minutes", "date": "today"}}, "tag": "basic", "source": "create_reminder:28"}
+{"input": "eable battery saver", "output": {"intent": "open_setting", "entities": {"setting": "battery"}}, "tag": "typo", "source": "open_setting:57"}
+{"input": "can you buzz me in five hours", "output": {"intent": "set_timer", "entities": {"duration_seconds": 18000}}, "tag": "paraphrase", "source": "set_timer:29"}
+{"input": "i want to open amazon prime video", "output": {"intent": "open_app", "entities": {"app": "amazon prime video"}}, "tag": "paraphrase", "source": "open_app:16"}
+{"input": "volume thirty three per cent now", "output": {"intent": "set_volume", "entities": {"action": "set", "level": 33}}, "tag": "basic", "source": "set_volume:60"}
+{"input": "remind me to call the bank sometime today", "output": {"intent": "create_reminder", "entities": {"text": "call the bank", "date": "today"}}, "tag": "basic", "source": "create_reminder:23"}
+{"input": "go ahead and open spotify and play retro playlist", "output": {"intent": "play_media", "entities": {"query": "retro playlist", "app": "spotify"}}, "tag": "paraphrase", "source": "play_media:56"}
+{"input": "set a timer for seventy five minutes and call it noodle", "output": {"intent": "set_timer", "entities": {"duration_seconds": 4500, "label": "noodle"}}, "tag": "paraphrase", "source": "set_timer:44"}
+{"input": "Add an alarm for 5 in the evening", "output": {"intent": "set_alarm", "entities": {"time": "17:00"}}, "tag": "basic", "source": "set_alarm:10"}
+{"input": "google who won the oscars", "output": {"intent": "web_search", "entities": {"query": "who won the oscars"}}, "tag": "basic", "source": "web_search:2"}
+{"input": "remind me abotu the board meeting", "output": {"intent": "create_reminder", "entities": {"text": "board meeting"}}, "tag": "typo", "source": "create_reminder:4"}
+{"input": "tell nina that i'll call after the meeting", "output": {"intent": "send_message", "entities": {"contact": "nina", "text": "i'll call after the meeting"}}, "tag": "paraphrase", "source": "send_message:9"}
+{"input": "let ryan know i'm stuck in traffic", "output": {"intent": "send_message", "entities": {"contact": "ryan", "text": "i'm stuck in traffic"}}, "tag": "paraphrase", "source": "send_message:10"}
+{"input": "in thirteen minutes remind me to pick up neha from the station", "output": {"intent": "create_reminder", "entities": {"text": "pick up neha from the station", "after_seconds": 780}}, "tag": "paraphrase", "source": "create_reminder:15"}
+{"input": "would you mute the volume", "output": {"intent": "set_volume", "entities": {"action": "mute"}}, "tag": "basic", "source": "set_volume:40"}
+{"input": "please head to indiranagar", "output": {"intent": "navigate", "entities": {"destination": "indiranagar"}}, "tag": "paraphrase", "source": "navigate:17"}
+{"input": "go ahead and raise the volume", "output": {"intent": "set_volume", "entities": {"action": "up"}}, "tag": "basic", "source": "set_volume:4"}
+{"input": "Place a call to the clinic", "output": {"intent": "call_contact", "entities": {"contact": "clinic"}}, "tag": "basic", "source": "call_contact:7"}
+{"input": "book a doctor's appointment", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:52"}
+{"input": "Could you search how to make cold brew", "output": {"intent": "web_search", "entities": {"query": "how to make cold brew"}}, "tag": "basic", "source": "web_search:1"}
+{"input": "hey can you launch the clock app", "output": {"intent": "open_app", "entities": {"app": "clock"}}, "tag": "basic", "source": "open_app:13"}
+{"input": "open up google photos", "output": {"intent": "open_app", "entities": {"app": "google photos"}}, "tag": "basic", "source": "open_app:3"}
+{"input": "start a call with my nana", "output": {"intent": "call_contact", "entities": {"contact": "nana"}}, "tag": "basic", "source": "call_contact:15"}
+{"input": "alarm in 2 hours and 15 minutes pleas", "output": {"intent": "set_timer", "entities": {"duration_seconds": 8100}}, "tag": "typo", "source": "set_timer:35"}
+{"input": "Set my alarm for 10:45 tonight pls", "output": {"intent": "set_alarm", "entities": {"time": "22:45"}}, "tag": "basic", "source": "set_alarm:33"}
+{"input": "Timer for 3 hours 45 mins", "output": {"intent": "set_timer", "entities": {"duration_seconds": 13500}}, "tag": "basic", "source": "set_timer:3"}
+{"input": "fire up google photos", "output": {"intent": "open_app", "entities": {"app": "google photos"}}, "tag": "paraphrase", "source": "open_app:5"}
+{"input": "save a note: the fridge makes a weird noise", "output": {"intent": "add_note", "entities": {"text": "the fridge makes a weird noise"}}, "tag": "basic", "source": "add_note:11"}
+{"input": "okay turn the sound down.", "output": {"intent": "set_volume", "entities": {"action": "down"}}, "tag": "basic", "source": "set_volume:32"}
+{"input": "set the volume to seventy per cent", "output": {"intent": "set_volume", "entities": {"action": "set", "level": 70}}, "tag": "basic", "source": "set_volume:59"}
+{"input": "could you play a video about how to change a tyre", "output": {"intent": "play_media", "entities": {"query": "how to change a tyre"}}, "tag": "basic", "source": "play_media:18"}
+{"input": "send a text message to mum by sms: on it", "output": {"intent": "send_message", "entities": {"contact": "mum", "text": "on it", "app": "sms"}}, "tag": "paraphrase", "source": "send_message:41"}
+{"input": "ok, start a laundry timer for sixteen minutes", "output": {"intent": "set_timer", "entities": {"duration_seconds": 960, "label": "laundry"}}, "tag": "basic", "source": "set_timer:39"}
+{"input": "would you start a timer for eight mins right now", "output": {"intent": "set_timer", "entities": {"duration_seconds": 480}}, "tag": "basic", "source": "set_timer:2"}
+{"input": "navigate to car wash", "output": {"intent": "navigate", "entities": {"destination": "car wash"}}, "tag": "basic", "source": "navigate:0"}
+{"input": "wake me at quarter to four in the afternoon pls", "output": {"intent": "set_alarm", "entities": {"time": "15:45"}}, "tag": "basic", "source": "set_alarm:5"}
+{"input": "set a reminder to water the garden", "output": {"intent": "create_reminder", "entities": {"text": "water the garden"}}, "tag": "basic", "source": "create_reminder:1"}
+{"input": "Timer 2 and a half minutes", "output": {"intent": "set_timer", "entities": {"duration_seconds": 150}}, "tag": "basic", "source": "set_timer:14"}
+{"input": "read my notificatons", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "typo", "source": "unsupported:68"}
+{"input": "save a noet: favourite pizza: farmhouse with extra cheese", "output": {"intent": "add_note", "entities": {"text": "favourite pizza: farmhouse with extra cheese"}}, "tag": "typo", "source": "add_note:11"}
+{"input": "remind me to pay the gas bill after fifteen minutes", "output": {"intent": "create_reminder", "entities": {"text": "pay the gas bill", "after_seconds": 900}}, "tag": "basic", "source": "create_reminder:14"}
+{"input": "put this in my notes: dentist said to floss more", "output": {"intent": "add_note", "entities": {"text": "dentist said to floss more"}}, "tag": "paraphrase", "source": "add_note:17"}
+{"input": "Get me to the dentist", "output": {"intent": "navigate", "entities": {"destination": "dentist"}}, "tag": "paraphrase", "source": "navigate:13"}
+{"input": "Media volum 100%", "output": {"intent": "set_volume", "entities": {"action": "set", "level": 100}}, "tag": "typo", "source": "set_volume:67"}
+{"input": "Navigate me to Baner", "output": {"intent": "navigate", "entities": {"destination": "Baner"}}, "tag": "basic", "source": "navigate:9"}
+{"input": "set the timer to a minute thanks", "output": {"intent": "set_timer", "entities": {"duration_seconds": 60}}, "tag": "basic", "source": "set_timer:15"}
+{"input": "message meera see you soon", "output": {"intent": "send_message", "entities": {"contact": "meera", "text": "see you soon"}}, "tag": "basic", "source": "send_message:7"}
+{"input": "text alex kim saying yes", "output": {"intent": "send_message", "entities": {"contact": "alex kim", "text": "yes"}}, "tag": "basic", "source": "send_message:2"}
+{"input": "i need you to set an alarm for tomorrow at half past two pm", "output": {"intent": "set_alarm", "entities": {"time": "14:30"}}, "tag": "basic", "source": "set_alarm:21"}
+{"input": "Go ahead and go to wifi settings", "output": {"intent": "open_setting", "entities": {"setting": "wifi"}}, "tag": "basic", "source": "open_setting:12"}
+{"input": "look something up for me", "output": {"intent": "unknown", "entities": {"reason": "missing query"}}, "tag": "ambiguous", "source": "missing:84"}
+{"input": "hey can you do my homework", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:85"}
+{"input": "tell me something interesting", "output": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "source": "chitchat:0"}
+{"input": "could you remind me on april 21 to wish rahul a happy birthday", "output": {"intent": "create_reminder", "entities": {"text": "wish rahul a happy birthday", "date": "04-21"}}, "tag": "basic", "source": "create_reminder:22"}
+{"input": "wake me up", "output": {"intent": "unknown", "entities": {"reason": "missing time"}}, "tag": "ambiguous", "source": "missing:15"}
+{"input": "okay connect me to my vet", "output": {"intent": "call_contact", "entities": {"contact": "vet"}}, "tag": "paraphrase", "source": "call_contact:17"}
+{"input": "hey ping me at 6:50pm to pay the gas bill", "output": {"intent": "create_reminder", "entities": {"text": "pay the gas bill", "time": "18:50"}}, "tag": "paraphrase", "source": "create_reminder:34"}
+{"input": "take me to the messenger app", "output": {"intent": "open_app", "entities": {"app": "messenger"}}, "tag": "paraphrase", "source": "open_app:17"}
+{"input": "turn off the flash light.", "output": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "basic", "source": "flashlight:73"}
+{"input": "directions to arjun's apartment", "output": {"intent": "navigate", "entities": {"destination": "arjun's apartment"}}, "tag": "basic", "source": "navigate:1"}
+{"input": "create an alarm for 2:40 p.m.", "output": {"intent": "set_alarm", "entities": {"time": "14:40"}}, "tag": "basic", "source": "set_alarm:8"}
+{"input": "Head to Hitech City", "output": {"intent": "navigate", "entities": {"destination": "Hitech City"}}, "tag": "paraphrase", "source": "navigate:17"}
+{"input": "Book a bike taxi to Hitech City", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:39"}
+{"input": "could you remind me in quarter of an hour to attend the yoga class", "output": {"intent": "create_reminder", "entities": {"text": "attend the yoga class", "after_seconds": 900}}, "tag": "basic", "source": "create_reminder:13"}
+{"input": "Hi, do a search", "output": {"intent": "unknown", "entities": {"reason": "missing query"}}, "tag": "ambiguous", "source": "missing:83"}
+{"input": "wake me up at 10:45 in the morning please", "output": {"intent": "set_alarm", "entities": {"time": "10:45"}}, "tag": "basic", "source": "set_alarm:22"}
+{"input": "navigate to the tech park by bike now", "output": {"intent": "navigate", "entities": {"destination": "tech park", "mode": "bicycling"}}, "tag": "basic", "source": "navigate:51"}
+{"input": "Set a timer of 120 seconds thanks", "output": {"intent": "set_timer", "entities": {"duration_seconds": 120}}, "tag": "basic", "source": "set_timer:24"}
+{"input": "set alarm for me", "output": {"intent": "unknown", "entities": {"reason": "missing time"}}, "tag": "ambiguous", "source": "missing:14"}
+{"input": "set a meeting alarm for half past 6 thanks", "output": {"intent": "set_alarm", "entities": {"time": "06:30", "label": "meeting"}}, "tag": "basic", "source": "set_alarm:49"}
+{"input": "set an alarm for 10", "output": {"intent": "set_alarm", "entities": {"time": "10:00"}}, "tag": "basic", "source": "set_alarm:0"}
+{"input": "i need a timer", "output": {"intent": "unknown", "entities": {"reason": "missing duration"}}, "tag": "ambiguous", "source": "missing:5"}
+{"input": "i need to open instamart now", "output": {"intent": "open_app", "entities": {"app": "instamart"}}, "tag": "paraphrase", "source": "open_app:27"}
+{"input": "Take me to mom's place", "output": {"intent": "navigate", "entities": {"destination": "mom's place"}}, "tag": "basic", "source": "navigate:3"}
+{"input": "place a call to lucas", "output": {"intent": "call_contact", "entities": {"contact": "lucas"}}, "tag": "basic", "source": "call_contact:7"}
+{"input": "i want to make a call", "output": {"intent": "unknown", "entities": {"reason": "missing contact"}}, "tag": "ambiguous", "source": "missing:62"}
+{"input": "Could you guide me to the hardware store", "output": {"intent": "navigate", "entities": {"destination": "hardware store"}}, "tag": "paraphrase", "source": "navigate:11"}
+{"input": "google search how to make pancakes", "output": {"intent": "web_search", "entities": {"query": "how to make pancakes"}}, "tag": "basic", "source": "web_search:13"}
+{"input": "hi send a message to my aunt saying i've sent the money", "output": {"intent": "send_message", "entities": {"contact": "aunt", "text": "i've sent the money"}}, "tag": "basic", "source": "send_message:5"}
+{"input": "quickly phone my sis", "output": {"intent": "call_contact", "entities": {"contact": "sis"}}, "tag": "basic", "source": "call_contact:1"}
+{"input": "note: the fridge makes a weird noise", "output": {"intent": "add_note", "entities": {"text": "the fridge makes a weird noise"}}, "tag": "basic", "source": "add_note:7"}
+{"input": "can you put on the flashlight", "output": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "basic", "source": "flashlight:15"}
+{"input": "bring hotstar up thanks", "output": {"intent": "open_app", "entities": {"app": "hotstar"}}, "tag": "paraphrase", "source": "open_app:24"}
+{"input": "st a walk alarm for seven thirty in the morning", "output": {"intent": "set_alarm", "entities": {"time": "07:30", "label": "walk"}}, "tag": "typo", "source": "set_alarm:49"}
+{"input": "stop the flashlight right now", "output": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "basic", "source": "flashlight:69"}
+{"input": "Remind me to call the doctor about the results at 7:45 PM", "output": {"intent": "create_reminder", "entities": {"text": "call the doctor about the results", "time": "19:45"}}, "tag": "basic", "source": "create_reminder:31"}
+{"input": "start a timer for 75 seconds", "output": {"intent": "set_timer", "entities": {"duration_seconds": 75}}, "tag": "basic", "source": "set_timer:2"}
+{"input": "could you reply to Kate can we reschedule to tomorrow?", "output": {"intent": "send_message", "entities": {"contact": "Kate", "text": "can we reschedule to tomorrow?"}}, "tag": "paraphrase", "source": "send_message:20"}
+{"input": "can you please switch on the torch.", "output": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "basic", "source": "flashlight:8"}
+{"input": "show me making sourdough bread on you tube", "output": {"intent": "play_media", "entities": {"query": "making sourdough bread", "app": "youtube"}}, "tag": "paraphrase", "source": "play_media:48"}
+{"input": "remind me that i need to call the bank", "output": {"intent": "create_reminder", "entities": {"text": "call the bank"}}, "tag": "paraphrase", "source": "create_reminder:12"}
+{"input": "manage app permissions quickly", "output": {"intent": "open_setting", "entities": {"setting": "apps"}}, "tag": "basic", "source": "open_setting:163"}
+{"input": "send a whatsapp to ryan", "output": {"intent": "unknown", "entities": {"reason": "missing text"}}, "tag": "ambiguous", "source": "missing:51"}
+{"input": "send an email to siddharth", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:54"}
+{"input": "would you play golden hour on spotify", "output": {"intent": "play_media", "entities": {"query": "golden hour", "app": "spotify"}}, "tag": "basic", "source": "play_media:53"}
+{"input": "remind me that i need to pay the internet bill", "output": {"intent": "create_reminder", "entities": {"text": "pay the internet bill"}}, "tag": "paraphrase", "source": "create_reminder:12"}
+{"input": "order milk", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:34"}
+{"input": "email colleague the report", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:53"}
+{"input": "would you message mr. sharma: i'll be home late tonight", "output": {"intent": "send_message", "entities": {"contact": "mr. sharma", "text": "i'll be home late tonight"}}, "tag": "basic", "source": "send_message:7"}
+{"input": "alarm every working day at 9.05pm for the bus", "output": {"intent": "set_alarm", "entities": {"time": "21:05", "label": "bus", "days": ["mon", "tue", "wed", "thu", "fri"]}}, "tag": "basic", "source": "set_alarm:54"}
+{"input": "Call my grandma now", "output": {"intent": "call_contact", "entities": {"contact": "grandma"}}, "tag": "basic", "source": "call_contact:8"}
+{"input": "i want to search for a pharmacy open now", "output": {"intent": "web_search", "entities": {"query": "pharmacy open now"}}, "tag": "paraphrase", "source": "web_search:15"}
+{"input": "hjkl", "output": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos", "source": "gibberish:0"}
+{"input": "turn the bluetooth on quickly", "output": {"intent": "open_setting", "entities": {"setting": "bluetooth"}}, "tag": "basic", "source": "open_setting:27"}
+{"input": "wake me up at 8 tonight", "output": {"intent": "set_alarm", "entities": {"time": "20:00"}}, "tag": "paraphrase", "source": "set_alarm:32"}
+{"input": "hey remind me to book train tickets on saturday please", "output": {"intent": "create_reminder", "entities": {"text": "book train tickets", "date": "saturday"}}, "tag": "basic", "source": "create_reminder:23"}
+{"input": "tell me how hot is the sun?", "output": {"intent": "web_search", "entities": {"query": "how hot is the sun?"}}, "tag": "paraphrase", "source": "web_search:22"}
+{"input": "do my homework", "output": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "source": "unsupported:85"}
+{"input": "set a timer for 30 mins and call it reading", "output": {"intent": "set_timer", "entities": {"duration_seconds": 1800, "label": "reading"}}, "tag": "paraphrase", "source": "set_timer:44"}
+{"input": "wake me up at midday", "output": {"intent": "set_alarm", "entities": {"time": "12:00"}}, "tag": "basic", "source": "set_alarm:4"}
+{"input": "you're the best", "output": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "source": "chitchat:0"}
+{"input": "open my gallery app", "output": {"intent": "open_app", "entities": {"app": "gallery"}}, "tag": "basic", "source": "open_app:11"}
+{"input": "set an alarm for 7 pm for the bus", "output": {"intent": "set_alarm", "entities": {"time": "19:00", "label": "bus"}}, "tag": "basic", "source": "set_alarm:46"}
+{"input": "hey there", "output": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "source": "chitchat:0"}
+{"input": "alarm for 5:00 pm", "output": {"intent": "set_alarm", "entities": {"time": "17:00"}}, "tag": "basic", "source": "set_alarm:3"}

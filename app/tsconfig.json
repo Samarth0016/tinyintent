@@ -1,8 +1,6 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true,
-    "allowImportingTsExtensions": true
-  },
-  "exclude": ["node_modules", "android", "ios", "dist", "tests"]
+    "strict": true
+  }
 }

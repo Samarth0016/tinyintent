@@ -1,7 +1,6 @@
 import { NativeModule, requireNativeModule } from 'expo';
 
 export type ContactMatch = { name: string; number: string };
-export type CutoutRect = { x: number; y: number; width: number; height: number };
 
 declare class TinyIntentActionsModule extends NativeModule<{}> {
   externalFilesDir(): string;
@@ -19,8 +18,6 @@ declare class TinyIntentActionsModule extends NativeModule<{}> {
   findContact(name: string): ContactMatch | null;
   writeFile(relativePath: string, content: string, append: boolean): string;
   listFiles(relativeDir: string): { name: string; size: number }[];
-  /** Camera cutout bounding rects in dp; empty when the phone has none. */
-  displayCutouts(): CutoutRect[];
 }
 
 export default requireNativeModule<TinyIntentActionsModule>('TinyIntentActions');

@@ -3,6 +3,3 @@
 results/raw/
 app/modules/*/android/build/
 __pycache__/
-
-# macOS
-.DS_Store

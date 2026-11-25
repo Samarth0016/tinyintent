@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T00:00:00Z",
+  "title": "Design System: TinyIntent",
+  "extensions": {
+    "colorMeta": {
+      "field": { "role": "neutral", "displayName": "Void Field", "canonical": "#050507", "tonalRamp": ["#050507", "#0B0B10", "#18181E", "#26262E", "#3A3A45", "#5A5A66", "#9A9AA6", "#F4F4F6"] },
+      "pink": { "role": "primary", "displayName": "Bloom Pink", "canonical": "#F27BB0", "tonalRamp": ["#3A1426", "#5C2140", "#85305C", "#B04A82", "#F27BB0", "#F596C3", "#F8B8D6", "#FCE0EE"] },
+      "orange": { "role": "primary", "displayName": "Ember Orange", "canonical": "#F5A066", "tonalRamp": ["#3D2010", "#613517", "#8A4F26", "#BB7140", "#F5A066", "#F7B686", "#FACDAA", "#FDE8D6"] },
+      "purple": { "role": "primary", "displayName": "Violet Haze", "canonical": "#A68CFF", "tonalRamp": ["#221A4A", "#352A78", "#4F40A8", "#7560D8", "#A68CFF", "#BBA8FF", "#D2C6FF", "#EAE4FF"] },
+      "blue": { "role": "primary", "displayName": "Signal Blue", "canonical": "#5B74F5", "tonalRamp": ["#101A52", "#1B2A8A", "#2E43C0", "#4560E8", "#5B74F5", "#7C93FF", "#AAB9FF", "#DCE2FF"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Clock and countdown numerals in the panel card." },
+      "headline": { "displayName": "Headline", "purpose": "Spoken answer and live transcript." },
+      "caption": { "displayName": "Caption", "purpose": "Quoted request, status, chip. Always Text 2." }
+    },
+    "shadows": [
+      { "name": "island-glow", "value": "-6px 0 16px 0 rgba(242,123,176,0.45), 6px 0 16px 0 rgba(91,116,245,0.45)", "purpose": "Thin pink/blue glow on the island only." }
+    ],
+    "motion": [
+      { "name": "spring-drop", "value": "spring 450ms damping 0.8", "purpose": "Orb and Ask field out of / back into the island." },
+      { "name": "spring-expand", "value": "spring 400ms damping 0.9", "purpose": "Panel grows from the island, scale 0.6 to 1, origin top." },
+      { "name": "spring-settle", "value": "spring 400ms damping 1", "purpose": "Island width changes and returns to rest." },
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Panel exit, 220ms. No ease-in on UI." },
+      { "name": "orb-loop", "value": "12000ms listening / 36000ms rest", "purpose": "Shared orb clock; stops when hidden, covered, in eval/bench, or under reduced motion." }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Island",
+      "kind": "custom",
+      "refersTo": "island",
+      "description": "Black pill around the camera cutout, pink/blue glow.",
+      "html": "<div class=\"ds-island\"></div>",
+      "css": ".ds-island { width: 112px; height: 34px; border-radius: 17px; background: #000; box-shadow: -6px 0 16px 0 rgba(242,123,176,0.45), 6px 0 16px 0 rgba(91,116,245,0.45); margin: 16px auto; }"
+    },
+    {
+      "name": "Answer Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Dark translucent panel with a lighter inner card.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-cap\">“set a timer for ten minutes”</div><div class=\"ds-head\">Timer set for 10 minutes.</div><div class=\"ds-card\">10:00</div></div>",
+      "css": ".ds-panel { background: rgba(24,24,30,0.78); border: 1px solid rgba(255,255,255,0.08); border-radius: 32px; padding: 20px; color: #F4F4F6; font-family: Roboto, system-ui, sans-serif; } .ds-cap { font-size: 12px; line-height: 16px; color: rgba(235,235,245,0.62); letter-spacing: 0.2px; } .ds-head { font-size: 22px; line-height: 28px; font-weight: 500; margin-top: 6px; } .ds-card { margin-top: 16px; padding: 16px; border-radius: 20px; background: rgba(255,255,255,0.05); font-size: 56px; line-height: 60px; font-weight: 300; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Ask Field",
+      "kind": "input",
+      "refersTo": "ask-field",
+      "description": "Search or Ask field that drops out of the island.",
+      "html": "<div class=\"ds-field\"><span>Search or Ask</span></div>",
+      "css": ".ds-field { height: 52px; border-radius: 26px; background: rgba(30,30,38,0.92); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; padding: 0 16px; color: rgba(235,235,245,0.62); font: 400 15px/20px Roboto, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Dock Button",
+      "kind": "button",
+      "refersTo": "dock-button",
+      "description": "48dp circular mic / keyboard button.",
+      "html": "<button class=\"ds-dock\" aria-label=\"Speak\"></button>",
+      "css": ".ds-dock { width: 48px; height: 48px; border-radius: 24px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); } .ds-dock:active { transform: scale(0.98); } .ds-dock:focus-visible { outline: 2px solid #A68CFF; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Model state, and the quiet door to Developer.",
+      "html": "<div class=\"ds-chip\"><i></i>Offline · Qwen3 0.6B</div>",
+      "css": ".ds-chip { height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: rgba(235,235,245,0.62); font: 400 12px/16px Roboto, system-ui, sans-serif; letter-spacing: 0.2px; } .ds-chip i { width: 6px; height: 6px; border-radius: 3px; background: #6FD68A; }"
+    },
+    {
+      "name": "Tone Tile",
+      "kind": "custom",
+      "refersTo": "tone-tile",
+      "description": "App-icon-like tile: tone fill, white glyph.",
+      "html": "<div class=\"ds-tile\">⏱</div>",
+      "css": ".ds-tile { width: 28px; height: 28px; border-radius: 8px; background: #F5A066; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one violet-filled button (voice setup).",
+      "html": "<button class=\"ds-btn\">Enable voice</button>",
+      "css": ".ds-btn { min-height: 48px; padding: 0 20px; border-radius: 24px; border: 0; background: #A68CFF; color: #050507; font: 500 15px/20px Roboto, system-ui, sans-serif; } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 2px solid #F4F4F6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Born from the Cutout",
+    "overview": "The assistant lives at the top of a black screen and is born from the camera cutout. One sequence repeats: island, orb, thinking pill, answer panel. No chat transcript, no bottom sheet. Form is user-pinned (iOS 27 Siri look on Android); no concept seed was run. Dark glass on near-black, lit by four hues used as light.",
+    "keyCharacteristics": [
+      "Near-black field with a faint, static four-hue haze.",
+      "Black island pill with a thin pink/blue glow.",
+      "Dark glass orb: four screen-blended blobs under a glass shell raster.",
+      "Dark translucent panel (radius 32) holding a lighter inner card (radius 20) with a tone tile.",
+      "System Roboto only; dark only."
+    ],
+    "rules": [
+      { "name": "The Light-Not-Paint Rule", "body": "The four hues are light: screen-blended in the orb, low-opacity in the haze, glow on the island. They do not fill large surfaces.", "section": "colors" },
+      { "name": "The Text-2 Floor Rule", "body": "Real text on the field is Text 2 or brighter; Text 3 is for non-text marks only.", "section": "colors" },
+      { "name": "The Dark-Only Rule", "body": "No light theme.", "section": "colors" },
+      { "name": "The System Face Rule", "body": "Type is the platform face; no display font.", "section": "typography" },
+      { "name": "The Raster Highlight Rule", "body": "Orb highlights come from glass.png; no CSS bevels.", "section": "elevation" },
+      { "name": "The No-Skia Rule", "body": "No @shopify/react-native-skia.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the sequence island, orb, thinking pill, answer panel, and make every new surface grow from the island.",
+      "Do use Text 2 (rgba 235,235,245 at 0.62) or brighter for any real text on #050507.",
+      "Do keep touch targets at 48dp minimum (hit slop for visually smaller controls).",
+      "Do keep the [tinyintent] log lines and the deep-link driver unchanged; they are a research contract.",
+      "Do write failure states as authored sentences."
+    ],
+    "donts": [
+      "Don't show the word \"Siri\" or any Apple logo, icon or artwork.",
+      "Don't add a light theme.",
+      "Don't add a chat transcript or a bottom sheet.",
+      "Don't add @shopify/react-native-skia.",
+      "Don't fake orb highlights with CSS bevels, inner shadows or gradients.",
+      "Don't use Text 3 for real text.",
+      "Don't call the network for understanding speech or commands.",
+      "Don't surface raw exceptions to the user."
+    ]
+  }
+}

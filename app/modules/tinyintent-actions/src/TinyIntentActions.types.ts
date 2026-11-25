@@ -1,1 +1,1 @@
-export type { ContactMatch } from './TinyIntentActionsModule';
+export type { ContactMatch, CutoutRect } from './TinyIntentActionsModule';

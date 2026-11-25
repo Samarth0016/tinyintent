@@ -1,10 +1,10 @@
-"""Generate app assets from schema/intents.json and validate data/test.jsonl.
+"""Generate app assets from schema/intents.json and validate the test sets (data/test.jsonl, data/test_hard.jsonl).
 
 Outputs (app/src/generated/):
-  prompt.json        system prompt + few-shot chat turns
+  prompt.json        base-model system prompt + few-shot chat turns, and the short fine-tune system prompt
   output.schema.json JSON Schema used for grammar-constrained decoding
   intents.json       copy of the schema for runtime validation
-  testset.json       test cases bundled into the app for on-device eval
+  testset.json       test cases (with their "set") bundled into the app for on-device eval
 """
 import json
 import re
@@ -107,24 +107,46 @@ def validate(obj, spec):
     return errs
 
 
+TEST_SETS = {"v1": "test.jsonl", "hard": "test_hard.jsonl"}
+
+
+def load_spec():
+    return json.loads((ROOT / "schema" / "intents.json").read_text(encoding="utf-8"))
+
+
+def read_jsonl(path):
+    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def load_tests():
+    """All held-out test cases, each tagged with the set it came from."""
+    return [{**t, "set": name} for name, file in TEST_SETS.items() for t in read_jsonl(ROOT / "data" / file)]
+
+
+def norm_text(s):
+    """Normalization used for duplicate / leakage checks."""
+    return " ".join(re.sub(r"[^a-z0-9' ]+", " ", s.lower()).split())
+
+
 def main():
-    spec = json.loads((ROOT / "schema" / "intents.json").read_text(encoding="utf-8"))
-    tests = [json.loads(l) for l in (ROOT / "data" / "test.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    spec = load_spec()
+    tests = load_tests()
 
     failed = False
     for ex in spec["examples"]:
         if errs := validate(ex["output"], spec):
             print("EXAMPLE INVALID:", ex["input"], errs); failed = True
-    shot_inputs = {ex["input"].lower() for ex in spec["examples"]}
+    shot_inputs = {norm_text(ex["input"]) for ex in spec["examples"]}
     seen = set()
     for i, t in enumerate(tests, 1):
+        where = f"TEST {t['set']}#{i}"
         if errs := validate(t["expected"], spec):
-            print(f"TEST {i} INVALID:", t["input"], errs); failed = True
-        key = t["input"].lower()
+            print(f"{where} INVALID:", t["input"], errs); failed = True
+        key = norm_text(t["input"])
         if key in shot_inputs:
-            print(f"TEST {i} LEAKS a few-shot example:", t["input"]); failed = True
+            print(f"{where} LEAKS a few-shot example:", t["input"]); failed = True
         if key in seen:
-            print(f"TEST {i} DUPLICATE:", t["input"]); failed = True
+            print(f"{where} DUPLICATE:", t["input"]); failed = True
         seen.add(key)
     if failed:
         sys.exit(1)
@@ -135,16 +157,18 @@ def main():
                     {"role": "assistant", "content": json.dumps(ex["output"], ensure_ascii=False)}]
     OUT.mkdir(parents=True, exist_ok=True)
     dump = lambda name, obj: (OUT / name).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    dump("prompt.json", {"system": system_prompt(spec), "fewshot": fewshot})
+    dump("prompt.json", {"system": system_prompt(spec), "fewshot": fewshot, "finetune_system": spec["finetune_system"]})
     dump("output.schema.json", output_schema(spec))
     dump("intents.json", spec)
     dump("testset.json", tests)
 
-    counts = {}
-    for t in tests:
-        counts[t["expected"]["intent"]] = counts.get(t["expected"]["intent"], 0) + 1
     print(f"OK: {len(spec['intents'])} intents, {len(spec['examples'])} few-shot, {len(tests)} tests")
-    print("per intent:", counts)
+    for name in TEST_SETS:
+        counts = {}
+        for t in tests:
+            if t["set"] == name:
+                counts[t["expected"]["intent"]] = counts.get(t["expected"]["intent"], 0) + 1
+        print(f"  {name} ({sum(counts.values())}):", counts)
 
 
 if __name__ == "__main__":

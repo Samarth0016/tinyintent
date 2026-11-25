@@ -1,7 +1,8 @@
 """Score on-device eval runs (results/raw/*.json) and write results/baseline.md.
 
 Each raw file is written by the app (app/src/eval.ts) and holds the model's raw output per test case,
-so scoring rules can change without re-running inference on the phone.
+so scoring rules can change without re-running inference on the phone. Rows tagged "hinglish" belong to the
+retired Hinglish cases (data/archive/test_hinglish.jsonl) and are excluded from the headline numbers.
 """
 import json
 import re
@@ -13,7 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "results" / "raw"
 MODELS_DIR = ROOT / ".cache" / "models"
 STOP = {"a", "an", "the", "some", "my", "please"}
-TAGS = ["basic", "paraphrase", "hinglish", "typo", "ambiguous", "oos"]
+TAGS = ["basic", "paraphrase", "typo", "ambiguous", "oos"]
+RETIRED_TAGS = {"hinglish"}
+SET_NAMES = {"v1": "Test v1 (English)", "hard": "Test hard"}
 
 
 def norm(v):
@@ -42,8 +45,12 @@ def pctl(xs, q):
     return s[min(len(s) - 1, int(q * len(s)))] if s else 0
 
 
-def score(run):
-    rows = run["rows"]
+def score(run, sets=None, retired=False):
+    """Score one raw run, optionally restricted to test sets; retired (Hinglish) rows are skipped unless asked."""
+    rows = [r for r in run["rows"] if (retired or r["tag"] not in RETIRED_TAGS)
+            and (sets is None or r.get("set", "v1") in sets)]
+    if not rows:
+        return None
     n = len(rows)
     tp = fp = fn = 0
     per_tag = defaultdict(lambda: [0, 0])
@@ -94,23 +101,39 @@ def score(run):
     }
 
 
+def summary_table(scores):
+    L = ["| Model | Decoding | Size (MB) | JSON parse | Schema-valid | Intent acc | Exact match | Slot F1 | p50 latency | p95 latency | Gen tok/s |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for s in scores:
+        L.append(f"| {s['model']} | {s['mode']} ({s['threads']}t) | {s['size_mb']:.0f} | {s['json']:.1f}% | {s['valid']:.1f}% | "
+                 f"{s['intent']:.1f}% | **{s['exact']:.1f}%** | {s['slot_f1']:.1f} | {s['p50'] / 1000:.2f}s | {s['p95'] / 1000:.2f}s | {s['gen_tps']:.1f} |")
+    return L
+
+
+def ranked(scores):
+    return sorted([s for s in scores if s], key=lambda s: (-s["exact"], s["p50"]))
+
+
 def main():
     files = sorted(RAW.glob("*.json"))
     if not files:
         sys.exit(f"No result files in {RAW}")
-    scores = [score(json.loads(f.read_text(encoding="utf-8"))) for f in files]
-    scores.sort(key=lambda s: (-s["exact"], s["p50"]))
+    runs = [json.loads(f.read_text(encoding="utf-8")) for f in files]
+    present = [s for s in SET_NAMES if any(r.get("set", "v1") == s for run in runs for r in run["rows"])]
+    scores = ranked(score(run) for run in runs)  # all English sets combined: used for the detail sections
     best = scores[0]
-    device = json.loads(files[0].read_text(encoding="utf-8"))["meta"].get("device", {})
+    device = runs[0]["meta"].get("device", {})
 
     L = ["# TinyIntent baseline (no fine-tuning)", ""]
     L.append(f"Device: Samsung Galaxy A32 4G (Helio G80, CPU only). Android {device.get('Release', '?')}. "
-             f"{best['n']} held-out test commands, greedy decoding, system prompt + 12 few-shot examples (cached).")
-    L += ["", "| Model | Decoding | Size (MB) | JSON parse | Schema-valid | Intent acc | Exact match | Slot F1 | p50 latency | p95 latency | Gen tok/s |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for s in scores:
-        L.append(f"| {s['model']} | {s['mode']} ({s['threads']}t) | {s['size_mb']:.0f} | {s['json']:.1f}% | {s['valid']:.1f}% | "
-                 f"{s['intent']:.1f}% | **{s['exact']:.1f}%** | {s['slot_f1']:.1f} | {s['p50'] / 1000:.2f}s | {s['p95'] / 1000:.2f}s | {s['gen_tps']:.1f} |")
+             "Greedy decoding, system prompt + 12 few-shot examples (cached). English test commands only.")
+    for s in present:
+        set_scores = ranked(score(run, {s}) for run in runs)
+        L += ["", f"## {SET_NAMES[s]} (n={set_scores[0]['n']})", ""] + summary_table(set_scores)
+    old = ranked(score(run, {"v1"}, retired=True) for run in runs)
+    if old and old[0]["n"] != scores[0]["n"]:
+        L += ["", f"For reference, the original {old[0]['n']}-case run including the 14 retired Hinglish commands: "
+              + ", ".join(f"{s['model']} {s['mode']} {s['exact']:.1f}%" for s in old) + " exact match."]
 
     L += ["", "Notes: exact match compares intent + all entities after normalization (lowercase, no punctuation, articles dropped); "
           "for `unknown` only the intent is compared. Latency is end-to-end per command on the phone with a warm prompt cache. "

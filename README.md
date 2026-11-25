@@ -42,8 +42,11 @@ App (React Native / Expo, llama.rn = llama.cpp)
 
 ```
 schema/intents.json      single source of truth: intents, entities, rules, few-shot examples
-schema/build.py          -> app/src/generated/{prompt,output.schema,intents,testset}.json; validates the test set
-data/test.jsonl          145 hand-written held-out commands (basic, paraphrase, Hinglish, typo, ambiguous, out-of-scope)
+schema/build.py          -> app/src/generated/{prompt,output.schema,intents,testset}.json; validates the test sets
+data/test.jsonl          131 hand-written held-out English commands (test v1, used for the baseline)
+data/test_hard.jsonl     211 hand-written held-out commands aimed at the baseline's failure categories
+data/train.jsonl ...     generated fine-tuning data (7,210 train / 363 val / 2,000 pilot) - see data/README.md
+data/gen/                data generator (templates + slot vocabularies, numbers/times computed in code)
 app/                     Expo SDK 57 app (Expo Router)
   src/app/               screens: index.tsx (voice/typing assistant), developer.tsx (model, eval, bench, log)
   src/engine/            EngineProvider (model load/parse/execute, deep links, [tinyintent] logs), links, queue
@@ -88,4 +91,15 @@ powershell -File scripts/pull_results.ps1                                   # pu
 
 ## Baseline results
 
-See [results/baseline.md](results/baseline.md). Best: Qwen2.5-1.5B 59.3% exact match (87.6% intent), Qwen3-0.6B 52.4% (80.7% intent), all on-device.
+See [results/baseline.md](results/baseline.md). On the 131 English test-v1 commands, all on-device: Qwen2.5-1.5B 61.1% exact match
+(87.8% intent), Qwen3-0.6B 54.2% (81.7% intent). Scope is English only; the 14 earlier Hinglish cases are archived.
+
+## Fine-tuning data
+
+`data/finetune/{pilot,train,val}.jsonl` are chat-format SFT files (short system prompt, compact JSON target).
+The labelling policy, composition, checks and limitations are in [data/README.md](data/README.md).
+
+```bash
+python data/gen/check_slots.py   # independent check of generated numbers/times/dates
+python data/gen/generate.py      # deterministic (seed 7) -> data/{train,val,pilot}.jsonl, data/finetune/, data/stats.md
+```

@@ -1,0 +1,211 @@
+{"input": "set a timer for 90 seconds", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 90}}, "tag": "basic", "focus": "numbers"}
+{"input": "timer for an hour and a half", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 5400}}, "tag": "paraphrase", "focus": "numbers"}
+{"input": "set a timer for two and a half minutes", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 150}}, "tag": "basic", "focus": "numbers"}
+{"input": "quarter of an hour timer", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 900}}, "tag": "paraphrase", "focus": "numbers"}
+{"input": "set a forty five second timer", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 45}}, "tag": "basic", "focus": "numbers"}
+{"input": "start a countdown for one hour twenty minutes", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 4800}}, "tag": "paraphrase", "focus": "numbers"}
+{"input": "set the timer to 25 mins", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 1500}}, "tag": "basic", "focus": "numbers"}
+{"input": "can you set a 7 minute timer for the eggs", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 420, "label": "eggs"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "a 1 minute timer", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 60}}, "tag": "basic", "focus": "numbers"}
+{"input": "timer for 10 seconds", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 10}}, "tag": "basic", "focus": "numbers"}
+{"input": "set a timer for twenty five minutes", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 1500}}, "tag": "basic", "focus": "numbers"}
+{"input": "set a 3 hour timer for the roast", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 10800, "label": "roast"}}, "tag": "basic", "focus": "optional"}
+{"input": "two minute timer please", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 120}}, "tag": "basic", "focus": "numbers"}
+{"input": "set a timer for 1 hour and 5 minutes", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 3900}}, "tag": "basic", "focus": "numbers"}
+{"input": "15 minute timer for my nap", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 900, "label": "nap"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "timer for 45 minutes called laundry", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 2700, "label": "laundry"}}, "tag": "basic", "focus": "optional"}
+{"input": "set a timer for 12 hours", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 43200}}, "tag": "basic", "focus": "numbers"}
+{"input": "half a minute timer", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 30}}, "tag": "paraphrase", "focus": "numbers"}
+{"input": "wake me up in 30 minutes", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 1800}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "set an alarm for 20 minutes from now", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 1200}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "set a timer for three minutes and thirty seconds", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 210}}, "tag": "basic", "focus": "numbers"}
+{"input": "start a 6 minute tea timer", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 360, "label": "tea"}}, "tag": "basic", "focus": "optional"}
+{"input": "set an alarm for 6:45 a.m.", "expected": {"intent": "set_alarm", "entities": {"time": "06:45"}}, "tag": "basic", "focus": "time"}
+{"input": "alarm at 11 pm", "expected": {"intent": "set_alarm", "entities": {"time": "23:00"}}, "tag": "basic", "focus": "time"}
+{"input": "wake me up at half past six", "expected": {"intent": "set_alarm", "entities": {"time": "06:30"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "set an alarm for quarter to seven", "expected": {"intent": "set_alarm", "entities": {"time": "06:45"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "alarm for 5:30 in the morning", "expected": {"intent": "set_alarm", "entities": {"time": "05:30"}}, "tag": "basic", "focus": "time"}
+{"input": "set an alarm for 9 o'clock", "expected": {"intent": "set_alarm", "entities": {"time": "09:00"}}, "tag": "basic", "focus": "time"}
+{"input": "wake me up at 7 tomorrow", "expected": {"intent": "set_alarm", "entities": {"time": "07:00"}}, "tag": "basic", "focus": "time"}
+{"input": "set an alarm for midnight", "expected": {"intent": "set_alarm", "entities": {"time": "00:00"}}, "tag": "basic", "focus": "time"}
+{"input": "set an alarm for 10:15 tonight", "expected": {"intent": "set_alarm", "entities": {"time": "22:15"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "alarm 6 am every day", "expected": {"intent": "set_alarm", "entities": {"time": "06:00", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}}, "tag": "basic", "focus": "optional"}
+{"input": "set an alarm at 8 on weekends", "expected": {"intent": "set_alarm", "entities": {"time": "08:00", "days": ["sat", "sun"]}}, "tag": "basic", "focus": "optional"}
+{"input": "alarm for 7 am monday to friday", "expected": {"intent": "set_alarm", "entities": {"time": "07:00", "days": ["mon", "tue", "wed", "thu", "fri"]}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "alarm at 6:30 am on mondays and thursdays", "expected": {"intent": "set_alarm", "entities": {"time": "06:30", "days": ["mon", "thu"]}}, "tag": "basic", "focus": "optional"}
+{"input": "wake me up at 4:50 a.m. for my flight", "expected": {"intent": "set_alarm", "entities": {"time": "04:50", "label": "flight"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "set an alarm called meds at 9 pm", "expected": {"intent": "set_alarm", "entities": {"time": "21:00", "label": "meds"}}, "tag": "basic", "focus": "optional"}
+{"input": "alarm at 2:15 p.m.", "expected": {"intent": "set_alarm", "entities": {"time": "14:15"}}, "tag": "basic", "focus": "time"}
+{"input": "set alarm for eight thirty am", "expected": {"intent": "set_alarm", "entities": {"time": "08:30"}}, "tag": "basic", "focus": "time"}
+{"input": "set a 7 pm alarm", "expected": {"intent": "set_alarm", "entities": {"time": "19:00"}}, "tag": "basic", "focus": "time"}
+{"input": "set an alarm for 5 in the evening", "expected": {"intent": "set_alarm", "entities": {"time": "17:00"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "wake me up at 6 every saturday", "expected": {"intent": "set_alarm", "entities": {"time": "06:00", "days": ["sat"]}}, "tag": "basic", "focus": "optional"}
+{"input": "set an alarm for 12:30 pm", "expected": {"intent": "set_alarm", "entities": {"time": "12:30"}}, "tag": "basic", "focus": "time"}
+{"input": "remind me in 15 minutes to check the rice", "expected": {"intent": "create_reminder", "entities": {"text": "check the rice", "after_seconds": 900}}, "tag": "basic", "focus": "numbers"}
+{"input": "in 2 hours remind me to call the plumber", "expected": {"intent": "create_reminder", "entities": {"text": "call the plumber", "after_seconds": 7200}}, "tag": "paraphrase", "focus": "numbers"}
+{"input": "remind me to stretch in 45 minutes", "expected": {"intent": "create_reminder", "entities": {"text": "stretch", "after_seconds": 2700}}, "tag": "basic", "focus": "numbers"}
+{"input": "remind me tomorrow to return the library books", "expected": {"intent": "create_reminder", "entities": {"text": "return the library books", "date": "tomorrow"}}, "tag": "basic", "focus": "optional"}
+{"input": "remind me on saturday to clean the car", "expected": {"intent": "create_reminder", "entities": {"text": "clean the car", "date": "saturday"}}, "tag": "basic", "focus": "optional"}
+{"input": "remind me on thursday at 4 pm to pick up the dry cleaning", "expected": {"intent": "create_reminder", "entities": {"text": "pick up the dry cleaning", "date": "thursday", "time": "16:00"}}, "tag": "basic", "focus": "time"}
+{"input": "tomorrow at 8 am remind me to take the trash out", "expected": {"intent": "create_reminder", "entities": {"text": "take the trash out", "date": "tomorrow", "time": "08:00"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "remind me at 6:30 tonight to call grandma", "expected": {"intent": "create_reminder", "entities": {"text": "call grandma", "date": "today", "time": "18:30"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "remind me on december 24th to buy gifts", "expected": {"intent": "create_reminder", "entities": {"text": "buy gifts", "date": "12-24"}}, "tag": "basic", "focus": "date"}
+{"input": "remind me at 9 pm to lock the car", "expected": {"intent": "create_reminder", "entities": {"text": "lock the car", "time": "21:00"}}, "tag": "basic", "focus": "time"}
+{"input": "remind me to buy a birthday card", "expected": {"intent": "create_reminder", "entities": {"text": "buy a birthday card"}}, "tag": "basic", "focus": "optional"}
+{"input": "remind me to pay the electricity bill tomorrow", "expected": {"intent": "create_reminder", "entities": {"text": "pay the electricity bill", "date": "tomorrow"}}, "tag": "basic", "focus": "lookalike"}
+{"input": "remind me to order a cake for Meera", "expected": {"intent": "create_reminder", "entities": {"text": "order a cake for Meera"}}, "tag": "basic", "focus": "lookalike"}
+{"input": "remind me tonight at 10 to book a cab for tomorrow", "expected": {"intent": "create_reminder", "entities": {"text": "book a cab for tomorrow", "date": "today", "time": "22:00"}}, "tag": "paraphrase", "focus": "lookalike"}
+{"input": "set a reminder for the team meeting on friday at 10 am", "expected": {"intent": "create_reminder", "entities": {"text": "team meeting", "date": "friday", "time": "10:00"}}, "tag": "basic", "focus": "span"}
+{"input": "remind me in an hour and a half to take the cake out", "expected": {"intent": "create_reminder", "entities": {"text": "take the cake out", "after_seconds": 5400}}, "tag": "basic", "focus": "numbers"}
+{"input": "don't let me forget to send the invoice tomorrow afternoon at 3", "expected": {"intent": "create_reminder", "entities": {"text": "send the invoice", "date": "tomorrow", "time": "15:00"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "remind me about the parent teacher meeting on monday", "expected": {"intent": "create_reminder", "entities": {"text": "parent teacher meeting", "date": "monday"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "remind me to transfer money to dad on the 5th of january", "expected": {"intent": "create_reminder", "entities": {"text": "transfer money to dad", "date": "01-05"}}, "tag": "basic", "focus": "lookalike"}
+{"input": "remind me at noon to drink water", "expected": {"intent": "create_reminder", "entities": {"text": "drink water", "time": "12:00"}}, "tag": "basic", "focus": "time"}
+{"input": "can you remind me this evening at 7 to water the plants", "expected": {"intent": "create_reminder", "entities": {"text": "water the plants", "date": "today", "time": "19:00"}}, "tag": "paraphrase", "focus": "time"}
+{"input": "remind me 20 minutes from now to move the car", "expected": {"intent": "create_reminder", "entities": {"text": "move the car", "after_seconds": 1200}}, "tag": "paraphrase", "focus": "numbers"}
+{"input": "text dad I'll be home by 9:30", "expected": {"intent": "send_message", "entities": {"contact": "dad", "text": "I'll be home by 9:30"}}, "tag": "basic", "focus": "span"}
+{"input": "whatsapp the plumber that the door code is 4512", "expected": {"intent": "send_message", "entities": {"contact": "plumber", "text": "the door code is 4512", "app": "whatsapp"}}, "tag": "basic", "focus": "optional"}
+{"input": "send a text to Ananya saying congrats on the new job", "expected": {"intent": "send_message", "entities": {"contact": "Ananya", "text": "congrats on the new job"}}, "tag": "basic", "focus": "span"}
+{"input": "message John on whatsapp: running 10 minutes late", "expected": {"intent": "send_message", "entities": {"contact": "John", "text": "running 10 minutes late", "app": "whatsapp"}}, "tag": "basic", "focus": "optional"}
+{"input": "sms mom call me when you land", "expected": {"intent": "send_message", "entities": {"contact": "mom", "text": "call me when you land", "app": "sms"}}, "tag": "basic", "focus": "optional"}
+{"input": "let Rohan know I'm outside", "expected": {"intent": "send_message", "entities": {"contact": "Rohan", "text": "I'm outside"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "tell my sister the movie starts at 8", "expected": {"intent": "send_message", "entities": {"contact": "sister", "text": "the movie starts at 8"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "send a whatsapp to Priya: did you get the tickets?", "expected": {"intent": "send_message", "entities": {"contact": "Priya", "text": "did you get the tickets?", "app": "whatsapp"}}, "tag": "basic", "focus": "optional"}
+{"input": "txt meera see u at the station", "expected": {"intent": "send_message", "entities": {"contact": "meera", "text": "see u at the station"}}, "tag": "typo", "focus": "confusion"}
+{"input": "text Karan", "expected": {"intent": "unknown", "entities": {"reason": "missing text"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "send a whatsapp", "expected": {"intent": "unknown", "entities": {"reason": "missing contact"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "send my boss a message saying I'll join the call in 5 minutes", "expected": {"intent": "send_message", "entities": {"contact": "boss", "text": "I'll join the call in 5 minutes"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "message the landlord that the rent is transferred", "expected": {"intent": "send_message", "entities": {"contact": "landlord", "text": "the rent is transferred"}}, "tag": "basic", "focus": "lookalike"}
+{"input": "send an sms to Aditya: happy anniversary!", "expected": {"intent": "send_message", "entities": {"contact": "Aditya", "text": "happy anniversary!", "app": "sms"}}, "tag": "basic", "focus": "optional"}
+{"input": "email Sarah the slides", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "ring my landlord", "expected": {"intent": "call_contact", "entities": {"contact": "landlord"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "call Dr. Rao", "expected": {"intent": "call_contact", "entities": {"contact": "Dr. Rao"}}, "tag": "basic", "focus": "span"}
+{"input": "phone grandpa", "expected": {"intent": "call_contact", "entities": {"contact": "grandpa"}}, "tag": "basic", "focus": "basic"}
+{"input": "can you call Aditya for me", "expected": {"intent": "call_contact", "entities": {"contact": "Aditya"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "call mom on speaker", "expected": {"intent": "call_contact", "entities": {"contact": "mom"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "video call Priya", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "call an uber", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "give my brother a ring", "expected": {"intent": "call_contact", "entities": {"contact": "brother"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "make a call", "expected": {"intent": "unknown", "entities": {"reason": "missing contact"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "play bohemian rhapsody", "expected": {"intent": "play_media", "entities": {"query": "bohemian rhapsody"}}, "tag": "basic", "focus": "optional"}
+{"input": "play the new taylor swift album", "expected": {"intent": "play_media", "entities": {"query": "new taylor swift album"}}, "tag": "basic", "focus": "span"}
+{"input": "put on my chill playlist", "expected": {"intent": "play_media", "entities": {"query": "chill playlist"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "play coldplay on spotify", "expected": {"intent": "play_media", "entities": {"query": "coldplay", "app": "spotify"}}, "tag": "basic", "focus": "optional"}
+{"input": "watch how to change a tyre on youtube", "expected": {"intent": "play_media", "entities": {"query": "how to change a tyre", "app": "youtube"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "listen to the daily podcast", "expected": {"intent": "play_media", "entities": {"query": "daily podcast"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "play rain sounds", "expected": {"intent": "play_media", "entities": {"query": "rain sounds"}}, "tag": "basic", "focus": "optional"}
+{"input": "play music", "expected": {"intent": "play_media", "entities": {"query": "music"}}, "tag": "basic", "focus": "optional"}
+{"input": "play something", "expected": {"intent": "unknown", "entities": {"reason": "missing query"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "youtube funny cat videos", "expected": {"intent": "play_media", "entities": {"query": "funny cat videos", "app": "youtube"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "search youtube for pasta recipes", "expected": {"intent": "play_media", "entities": {"query": "pasta recipes", "app": "youtube"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "open spotify and play some jazz", "expected": {"intent": "play_media", "entities": {"query": "jazz", "app": "spotify"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "play perfect by ed sheeran", "expected": {"intent": "play_media", "entities": {"query": "perfect by ed sheeran"}}, "tag": "basic", "focus": "span"}
+{"input": "i wanna hear some 90s rock", "expected": {"intent": "play_media", "entities": {"query": "90s rock"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "shuffle my liked songs on spotify", "expected": {"intent": "play_media", "entities": {"query": "liked songs", "app": "spotify"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "open gmail", "expected": {"intent": "open_app", "entities": {"app": "gmail"}}, "tag": "basic", "focus": "confusion"}
+{"input": "launch the calculator app", "expected": {"intent": "open_app", "entities": {"app": "calculator"}}, "tag": "basic", "focus": "confusion"}
+{"input": "start spotify", "expected": {"intent": "open_app", "entities": {"app": "spotify"}}, "tag": "basic", "focus": "confusion"}
+{"input": "open youtube", "expected": {"intent": "open_app", "entities": {"app": "youtube"}}, "tag": "basic", "focus": "confusion"}
+{"input": "open whatsapp please", "expected": {"intent": "open_app", "entities": {"app": "whatsapp"}}, "tag": "basic", "focus": "confusion"}
+{"input": "bring up my calendar", "expected": {"intent": "open_app", "entities": {"app": "calendar"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "open the clock", "expected": {"intent": "open_app", "entities": {"app": "clock"}}, "tag": "basic", "focus": "confusion"}
+{"input": "can you open google drive", "expected": {"intent": "open_app", "entities": {"app": "google drive"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "open settings", "expected": {"intent": "open_app", "entities": {"app": "settings"}}, "tag": "basic", "focus": "confusion"}
+{"input": "go to instagram", "expected": {"intent": "open_app", "entities": {"app": "instagram"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "open uber", "expected": {"intent": "open_app", "entities": {"app": "uber"}}, "tag": "basic", "focus": "lookalike"}
+{"input": "open zomato", "expected": {"intent": "open_app", "entities": {"app": "zomato"}}, "tag": "basic", "focus": "lookalike"}
+{"input": "fire up netflix", "expected": {"intent": "open_app", "entities": {"app": "netflix"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "open the camera app", "expected": {"intent": "open_app", "entities": {"app": "camera"}}, "tag": "basic", "focus": "confusion"}
+{"input": "launch linkedin", "expected": {"intent": "open_app", "entities": {"app": "linkedin"}}, "tag": "basic", "focus": "confusion"}
+{"input": "open", "expected": {"intent": "unknown", "entities": {"reason": "missing app"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "opn gmial", "expected": {"intent": "open_app", "entities": {"app": "gmail"}}, "tag": "typo", "focus": "confusion"}
+{"input": "turn my torch on", "expected": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "basic", "focus": "basic"}
+{"input": "switch the flashlight off", "expected": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "basic", "focus": "basic"}
+{"input": "i need a light, turn on the flashlight", "expected": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "paraphrase", "focus": "basic"}
+{"input": "torch off now", "expected": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "basic", "focus": "basic"}
+{"input": "disable the flash light", "expected": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "typo", "focus": "basic"}
+{"input": "turn off the lights", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "can you put the torch on", "expected": {"intent": "flashlight", "entities": {"state": "on"}}, "tag": "paraphrase", "focus": "basic"}
+{"input": "volume 30", "expected": {"intent": "set_volume", "entities": {"action": "set", "level": 30}}, "tag": "basic", "focus": "numbers"}
+{"input": "set the volume to 80 percent", "expected": {"intent": "set_volume", "entities": {"action": "set", "level": 80}}, "tag": "basic", "focus": "numbers"}
+{"input": "max volume", "expected": {"intent": "set_volume", "entities": {"action": "set", "level": 100}}, "tag": "basic", "focus": "numbers"}
+{"input": "turn the volume down a little", "expected": {"intent": "set_volume", "entities": {"action": "down"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "it's way too loud", "expected": {"intent": "set_volume", "entities": {"action": "down"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "i can't hear it, turn it up", "expected": {"intent": "set_volume", "entities": {"action": "up"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "mute everything", "expected": {"intent": "set_volume", "entities": {"action": "mute"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "unmute the phone", "expected": {"intent": "set_volume", "entities": {"action": "unmute"}}, "tag": "basic", "focus": "optional"}
+{"input": "half volume", "expected": {"intent": "set_volume", "entities": {"action": "set", "level": 50}}, "tag": "paraphrase", "focus": "numbers"}
+{"input": "volume to zero", "expected": {"intent": "set_volume", "entities": {"action": "set", "level": 0}}, "tag": "basic", "focus": "numbers"}
+{"input": "turn up the brightness", "expected": {"intent": "open_setting", "entities": {"setting": "display"}}, "tag": "basic", "focus": "confusion"}
+{"input": "switch off wifi", "expected": {"intent": "open_setting", "entities": {"setting": "wifi"}}, "tag": "basic", "focus": "confusion"}
+{"input": "enable flight mode", "expected": {"intent": "open_setting", "entities": {"setting": "airplane_mode"}}, "tag": "basic", "focus": "confusion"}
+{"input": "i want to connect my earbuds", "expected": {"intent": "open_setting", "entities": {"setting": "bluetooth"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "turn off location services", "expected": {"intent": "open_setting", "entities": {"setting": "location"}}, "tag": "basic", "focus": "confusion"}
+{"input": "make the screen brighter", "expected": {"intent": "open_setting", "entities": {"setting": "display"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "turn on dark mode", "expected": {"intent": "open_setting", "entities": {"setting": "display"}}, "tag": "basic", "focus": "confusion"}
+{"input": "change my ringtone", "expected": {"intent": "open_setting", "entities": {"setting": "sound"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "open battery settings", "expected": {"intent": "open_setting", "entities": {"setting": "battery"}}, "tag": "basic", "focus": "confusion"}
+{"input": "turn off app notifications", "expected": {"intent": "open_setting", "entities": {"setting": "notifications"}}, "tag": "basic", "focus": "confusion"}
+{"input": "free up some space on my phone", "expected": {"intent": "open_setting", "entities": {"setting": "storage"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "manage my apps", "expected": {"intent": "open_setting", "entities": {"setting": "apps"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "turn on hotspot", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "turn on mobile data", "expected": {"intent": "open_setting", "entities": {"setting": "mobile_data"}}, "tag": "basic", "focus": "confusion"}
+{"input": "battery saver on", "expected": {"intent": "open_setting", "entities": {"setting": "battery"}}, "tag": "basic", "focus": "confusion"}
+{"input": "turn bluetooth off", "expected": {"intent": "open_setting", "entities": {"setting": "bluetooth"}}, "tag": "basic", "focus": "confusion"}
+{"input": "how many ounces in a cup", "expected": {"intent": "web_search", "entities": {"query": "how many ounces in a cup"}}, "tag": "basic", "focus": "span"}
+{"input": "what's the capital of australia", "expected": {"intent": "web_search", "entities": {"query": "what's the capital of australia"}}, "tag": "basic", "focus": "span"}
+{"input": "search for best running shoes", "expected": {"intent": "web_search", "entities": {"query": "best running shoes"}}, "tag": "basic", "focus": "span"}
+{"input": "google how to fix a leaking tap", "expected": {"intent": "web_search", "entities": {"query": "how to fix a leaking tap"}}, "tag": "basic", "focus": "span"}
+{"input": "look up train timings to pune", "expected": {"intent": "web_search", "entities": {"query": "train timings to pune"}}, "tag": "basic", "focus": "span"}
+{"input": "weather tomorrow in bangalore", "expected": {"intent": "web_search", "entities": {"query": "weather tomorrow in bangalore"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "who won the match last night", "expected": {"intent": "web_search", "entities": {"query": "who won the match last night"}}, "tag": "basic", "focus": "span"}
+{"input": "what does ubiquitous mean", "expected": {"intent": "web_search", "entities": {"query": "what does ubiquitous mean"}}, "tag": "basic", "focus": "span"}
+{"input": "find vegan restaurants near me", "expected": {"intent": "web_search", "entities": {"query": "vegan restaurants near me"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "how do i reset my router", "expected": {"intent": "web_search", "entities": {"query": "how do i reset my router"}}, "tag": "basic", "focus": "confusion"}
+{"input": "is it going to rain today", "expected": {"intent": "web_search", "entities": {"query": "is it going to rain today"}}, "tag": "basic", "focus": "span"}
+{"input": "search flights from delhi to goa", "expected": {"intent": "web_search", "entities": {"query": "flights from delhi to goa"}}, "tag": "basic", "focus": "lookalike"}
+{"input": "who is the ceo of microsoft", "expected": {"intent": "web_search", "entities": {"query": "who is the ceo of microsoft"}}, "tag": "basic", "focus": "span"}
+{"input": "search", "expected": {"intent": "unknown", "entities": {"reason": "missing query"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "how do i get to the airport", "expected": {"intent": "navigate", "entities": {"destination": "airport"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "walking directions to the park", "expected": {"intent": "navigate", "entities": {"destination": "park", "mode": "walking"}}, "tag": "basic", "focus": "optional"}
+{"input": "take me home", "expected": {"intent": "navigate", "entities": {"destination": "home"}}, "tag": "basic", "focus": "optional"}
+{"input": "drive to work", "expected": {"intent": "navigate", "entities": {"destination": "work", "mode": "driving"}}, "tag": "basic", "focus": "optional"}
+{"input": "get me to the stadium by metro", "expected": {"intent": "navigate", "entities": {"destination": "stadium", "mode": "transit"}}, "tag": "paraphrase", "focus": "optional"}
+{"input": "bike route to the beach", "expected": {"intent": "navigate", "entities": {"destination": "beach", "mode": "bicycling"}}, "tag": "basic", "focus": "optional"}
+{"input": "navigate to 42 park street", "expected": {"intent": "navigate", "entities": {"destination": "42 park street"}}, "tag": "basic", "focus": "span"}
+{"input": "directions to the nearest gas station", "expected": {"intent": "navigate", "entities": {"destination": "nearest gas station"}}, "tag": "basic", "focus": "span"}
+{"input": "show me how to get to city hospital", "expected": {"intent": "navigate", "entities": {"destination": "city hospital"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "route to mom's place", "expected": {"intent": "navigate", "entities": {"destination": "mom's place"}}, "tag": "basic", "focus": "span"}
+{"input": "navigate", "expected": {"intent": "unknown", "entities": {"reason": "missing destination"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "book a cab to the airport", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "make a note that the plumber comes on tuesday", "expected": {"intent": "add_note", "entities": {"text": "the plumber comes on tuesday"}}, "tag": "basic", "focus": "confusion"}
+{"input": "note down: buy dog food", "expected": {"intent": "add_note", "entities": {"text": "buy dog food"}}, "tag": "basic", "focus": "span"}
+{"input": "write down my bike lock code 2840", "expected": {"intent": "add_note", "entities": {"text": "my bike lock code 2840"}}, "tag": "basic", "focus": "span"}
+{"input": "remember that the car is parked on level 3", "expected": {"intent": "add_note", "entities": {"text": "the car is parked on level 3"}}, "tag": "paraphrase", "focus": "confusion"}
+{"input": "save a note saying call the bank about the card", "expected": {"intent": "add_note", "entities": {"text": "call the bank about the card"}}, "tag": "basic", "focus": "span"}
+{"input": "add a note: meeting at 4 pm with the design team", "expected": {"intent": "add_note", "entities": {"text": "meeting at 4 pm with the design team"}}, "tag": "basic", "focus": "span"}
+{"input": "jot this down: wifi password is blue-tiger-9", "expected": {"intent": "add_note", "entities": {"text": "wifi password is blue-tiger-9"}}, "tag": "paraphrase", "focus": "span"}
+{"input": "take a note", "expected": {"intent": "unknown", "entities": {"reason": "missing text"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "turn on the ac", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "dim the lights in the bedroom", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "order groceries from bigbasket", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "pay my phone bill", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "send 500 rupees to mom on google pay", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "book a flight to goa", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "buy airpods on amazon", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "take a screenshot", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "restart my phone", "expected": {"intent": "unknown", "entities": {"reason": "unsupported task"}}, "tag": "oos", "focus": "lookalike"}
+{"input": "good morning", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "focus": "chitchat"}
+{"input": "you're funny", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "focus": "chitchat"}
+{"input": "what's your name", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "focus": "chitchat"}
+{"input": "sing me a song", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "focus": "chitchat"}
+{"input": "i'm bored", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "focus": "chitchat"}
+{"input": "thanks a lot", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "focus": "chitchat"}
+{"input": "lkjhgf", "expected": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos", "focus": "gibberish"}
+{"input": "purple monkey dishwasher", "expected": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos", "focus": "gibberish"}
+{"input": "hmm", "expected": {"intent": "unknown", "entities": {"reason": "gibberish"}}, "tag": "oos", "focus": "gibberish"}
+{"input": "who are you", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "oos", "focus": "chitchat"}
+{"input": "set an alarm", "expected": {"intent": "unknown", "entities": {"reason": "missing time"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "remind me tomorrow", "expected": {"intent": "unknown", "entities": {"reason": "missing text"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "set a reminder for friday", "expected": {"intent": "unknown", "entities": {"reason": "missing text"}}, "tag": "ambiguous", "focus": "missing"}
+{"input": "start a timer", "expected": {"intent": "unknown", "entities": {"reason": "missing duration"}}, "tag": "ambiguous", "focus": "missing"}

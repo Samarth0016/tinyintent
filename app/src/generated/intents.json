@@ -217,9 +217,21 @@
       "description": "chit-chat, unsupported tasks (payments, ordering, booking rides, smart home), gibberish, or commands missing required information",
       "entities": {
         "reason": {
-          "type": "string",
+          "type": "enum",
+          "values": [
+            "chit-chat",
+            "unsupported task",
+            "gibberish",
+            "missing duration",
+            "missing time",
+            "missing text",
+            "missing contact",
+            "missing query",
+            "missing app",
+            "missing destination"
+          ],
           "required": true,
-          "description": "short reason"
+          "description": "missing <first missing required entity> when a command lacks required info"
         }
       }
     }
@@ -231,9 +243,9 @@
     "days: weekdays -> [\"mon\",\"tue\",\"wed\",\"thu\",\"fri\"], weekends -> [\"sat\",\"sun\"].",
     "Only include optional entities the user actually mentioned.",
     "Copy names, message text, queries and places from the command; drop filler like \"search for\", \"saying\", \"that\".",
-    "For questions, the query is the question itself.",
-    "Commands may be in Hinglish; values stay as the user said them."
+    "For questions, the query is the question itself."
   ],
+  "finetune_system": "You are TinyIntent. Convert the user's phone command into one JSON object {\"intent\":...,\"entities\":{...}}. Intents: set_timer, set_alarm, create_reminder, send_message, call_contact, play_media, open_app, flashlight, set_volume, open_setting, web_search, navigate, add_note, unknown.",
   "examples": [
     {
       "input": "set a timer for 10 minutes",

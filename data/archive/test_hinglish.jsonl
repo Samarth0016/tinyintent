@@ -1,0 +1,14 @@
+{"input": "5 minute ka timer laga do", "expected": {"intent": "set_timer", "entities": {"duration_seconds": 300}}, "tag": "hinglish"}
+{"input": "kal subah 6 baje ka alarm laga do", "expected": {"intent": "set_alarm", "entities": {"time": "06:00"}}, "tag": "hinglish"}
+{"input": "mujhe shaam 7 baje gym jaana yaad dilana", "expected": {"intent": "create_reminder", "entities": {"text": "gym jaana", "time": "19:00"}}, "tag": "hinglish"}
+{"input": "rahul ko message karo ki main late hoon", "expected": {"intent": "send_message", "entities": {"contact": "rahul", "text": "main late hoon"}}, "tag": "hinglish"}
+{"input": "mummy ko call karo", "expected": {"intent": "call_contact", "entities": {"contact": "mummy"}}, "tag": "hinglish"}
+{"input": "youtube pe kishore kumar ke gaane chalao", "expected": {"intent": "play_media", "entities": {"query": "kishore kumar ke gaane", "app": "youtube"}}, "tag": "hinglish"}
+{"input": "chrome kholo", "expected": {"intent": "open_app", "entities": {"app": "chrome"}}, "tag": "hinglish"}
+{"input": "torch band karo", "expected": {"intent": "flashlight", "entities": {"state": "off"}}, "tag": "hinglish"}
+{"input": "volume kam karo", "expected": {"intent": "set_volume", "entities": {"action": "down"}}, "tag": "hinglish"}
+{"input": "wifi band karo", "expected": {"intent": "open_setting", "entities": {"setting": "wifi"}}, "tag": "hinglish"}
+{"input": "iphone 16 ka price search karo", "expected": {"intent": "web_search", "entities": {"query": "iphone 16 ka price"}}, "tag": "hinglish"}
+{"input": "railway station ka rasta dikhao", "expected": {"intent": "navigate", "entities": {"destination": "railway station"}}, "tag": "hinglish"}
+{"input": "note karo kal doodh lana hai", "expected": {"intent": "add_note", "entities": {"text": "kal doodh lana hai"}}, "tag": "hinglish"}
+{"input": "kya haal hai", "expected": {"intent": "unknown", "entities": {"reason": "chit-chat"}}, "tag": "hinglish"}

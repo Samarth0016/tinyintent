@@ -44,7 +44,14 @@ App (React Native / Expo, llama.rn = llama.cpp)
 schema/intents.json      single source of truth: intents, entities, rules, few-shot examples
 schema/build.py          -> app/src/generated/{prompt,output.schema,intents,testset}.json; validates the test set
 data/test.jsonl          145 hand-written held-out commands (basic, paraphrase, Hinglish, typo, ambiguous, out-of-scope)
-app/                     Expo SDK 57 app (App.tsx, src/{llm,actions,eval,validate,models}.ts)
+app/                     Expo SDK 57 app (Expo Router)
+  src/app/               screens: index.tsx (voice/typing assistant), developer.tsx (model, eval, bench, log)
+  src/engine/            EngineProvider (model load/parse/execute, deep links, [tinyintent] logs), links, queue
+  src/assistant/         pure UI logic: answer-card copy (describe), island geometry, screen phases
+  src/voice/             on-device speech (expo-speech-recognition) + TTS (expo-speech); *.web.tsx = mock
+  src/ui/                orb, island, panel, cards, theme tokens
+  src/{llm,actions,eval,validate,models}.ts   model, Android dispatcher, eval harness (*.web.ts = preview stand-ins)
+  tests/                 node --test unit tests for the pure modules (npm test)
 app/modules/tinyintent-actions/   local Expo module (Kotlin) for Android actions
 eval/score.py            scores raw on-device outputs -> results/baseline.md
 scripts/                 push_models.ps1, pull_results.ps1, ti.sh (drive the app from the PC)

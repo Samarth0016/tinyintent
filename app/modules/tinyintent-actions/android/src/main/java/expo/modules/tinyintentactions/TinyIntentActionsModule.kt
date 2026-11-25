@@ -7,6 +7,7 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.net.Uri
+import android.os.Build
 import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.provider.ContactsContract
@@ -141,6 +142,25 @@ class TinyIntentActionsModule : Module() {
       f.parentFile?.mkdirs()
       if (append) f.appendText(content) else f.writeText(content)
       f.absolutePath
+    }
+
+    // Top/side camera cutouts in dp (window coordinates), used to place the assistant's island pill.
+    Function("displayCutouts") {
+      val activity = appContext.currentActivity ?: return@Function emptyList<Map<String, Double>>()
+      val density = activity.resources.displayMetrics.density.toDouble()
+      val cutout = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        activity.windowManager.currentWindowMetrics.windowInsets.displayCutout
+      } else {
+        activity.window.decorView.rootWindowInsets?.displayCutout
+      }
+      cutout?.boundingRects?.map { r ->
+        mapOf(
+          "x" to r.left / density,
+          "y" to r.top / density,
+          "width" to r.width() / density,
+          "height" to r.height() / density
+        )
+      } ?: emptyList()
     }
 
     Function("listFiles") { relativeDir: String ->

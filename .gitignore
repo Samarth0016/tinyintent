@@ -2,3 +2,6 @@
 *.gguf
 results/raw/
 app/modules/*/android/build/
+
+# macOS
+.DS_Store

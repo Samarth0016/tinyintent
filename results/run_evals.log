@@ -1,0 +1,53 @@
+2026-11-27 22:33:27 start qwen2.5-0.5b-ft auto t=6 battery=365 thermal=0
+2026-11-27 22:43:43 done  qwen2.5-0.5b-ft auto in 615s battery=398 thermal=3
+2026-11-27 22:43:43 [tinyintent] eval {"model":"qwen2.5-0.5b-ft","mode":"auto","threads":6,"n":342,"jsonParseRate":100,"schemaValidRate":100,"intentAccuracy":99.7,"retryRate":0,"latencyP50":1631,"latencyP95":2825,"promptTokensP50":11,"genTokPerSec":12.2,"loadMs":0,"file":"/storage/emulated/0/Android/data/com.tinyintent.app/files/results/qwen2.5-0.5b-ft_auto_t6.json"}
+2026-11-27 22:43:43 cooling: battery 398 > 370
+2026-11-27 22:44:13 cooling: battery 400 > 370
+2026-11-27 22:44:44 cooling: battery 400 > 370
+2026-11-27 22:45:14 cooling: battery 401 > 370
+2026-11-27 22:45:44 cooling: battery 402 > 370
+2026-11-27 22:46:15 cooling: battery 402 > 370
+2026-11-27 22:46:45 cooling: battery 402 > 370
+2026-11-27 22:47:15 cooling: battery 401 > 370
+2026-11-27 22:47:46 cooling: battery 400 > 370
+2026-11-27 22:48:16 cooling: battery 400 > 370
+2026-11-27 22:48:46 cooling: battery 398 > 370
+2026-11-27 22:49:17 cooling: battery 397 > 370
+2026-11-27 22:49:47 cooling: battery 395 > 370
+2026-11-27 22:50:17 cooling: battery 392 > 370
+2026-11-27 22:50:48 cooling: battery 391 > 370
+2026-11-27 22:51:18 cooling: battery 389 > 370
+2026-11-27 22:51:48 cooling: battery 387 > 370
+2026-11-27 22:52:18 cooling: battery 385 > 370
+2026-11-27 22:52:49 cooling: battery 384 > 370
+2026-11-27 22:53:19 cooling: battery 381 > 370
+2026-11-27 22:53:49 cooling: battery 381 > 370
+2026-11-27 22:54:20 cooling: battery 381 > 370
+2026-11-27 22:54:50 cooling: battery 378 > 370
+2026-11-27 22:55:20 cooling: battery 376 > 370
+2026-11-27 22:55:51 cooling: battery 375 > 370
+2026-11-27 22:56:21 cooling: battery 372 > 370
+2026-11-27 22:56:51 cooling: battery 372 > 370
+2026-11-27 22:57:21 cooling: battery 376 > 370
+2026-11-27 22:57:52 start qwen3-0.6b-ft auto t=6 battery=369 thermal=1
+2026-11-27 23:07:36 done  qwen3-0.6b-ft auto in 583s battery=396 thermal=3
+2026-11-27 23:07:36 [tinyintent] eval {"model":"qwen3-0.6b-ft","mode":"auto","threads":6,"n":342,"jsonParseRate":100,"schemaValidRate":100,"intentAccuracy":99.1,"retryRate":0.6,"latencyP50":1561,"latencyP95":2563,"promptTokensP50":15,"genTokPerSec":12.8,"loadMs":5334,"file":"/storage/emulated/0/Android/data/com.tinyintent.app/files/results/qwen3-0.6b-ft_auto_t6.json"}
+2026-11-27 23:07:36 cooling: battery 388 > 370
+2026-11-27 23:08:06 cooling: battery 387 > 370
+2026-11-27 23:08:37 cooling: battery 398 > 370
+2026-11-27 23:09:07 cooling: battery 388 > 370
+2026-11-27 23:09:37 cooling: battery 387 > 370
+2026-11-27 23:10:08 cooling: battery 387 > 370
+2026-11-27 23:10:38 cooling: battery 385 > 370
+2026-11-27 23:11:08 cooling: battery 388 > 370
+2026-11-27 23:11:39 cooling: battery 382 > 370
+2026-11-27 23:12:09 cooling: battery 393 > 370
+2026-11-27 23:12:39 cooling: battery 377 > 370
+2026-11-27 23:13:10 cooling: battery 371 > 370
+2026-11-27 23:13:40 start qwen2.5-0.5b free t=6 battery=366 thermal=1
+2026-11-27 23:29:16 done  qwen2.5-0.5b free in 935s battery=340 thermal=2
+2026-11-27 23:29:16 [tinyintent] eval {"model":"qwen2.5-0.5b","mode":"free","threads":6,"n":342,"jsonParseRate":98.5,"schemaValidRate":81.6,"intentAccuracy":52.3,"retryRate":0,"latencyP50":2442,"latencyP95":3948,"promptTokensP50":11,"genTokPerSec":10.8,"loadMs":4336,"file":"/storage/emulated/0/Android/data/com.tinyintent.app/files/results/qwen2.5-0.5b_free_t6.json"}
+2026-11-27 23:29:16 start qwen3-0.6b free t=6 battery=340 thermal=2
+2026-11-28 00:08:45 done  qwen3-0.6b free in 2369s battery=336 thermal=2
+2026-11-28 00:08:45 [tinyintent] eval {"model":"qwen3-0.6b","mode":"free","threads":6,"n":342,"jsonParseRate":100,"schemaValidRate":91.2,"intentAccuracy":74,"retryRate":0,"latencyP50":6382,"latencyP95":10400,"promptTokensP50":15,"genTokPerSec":4.3,"loadMs":5749,"file":"/storage/emulated/0/Android/data/com.tinyintent.app/files/results/qwen3-0.6b_free_t6.json"}
+2026-11-28 00:08:46 all done

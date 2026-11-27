@@ -8,7 +8,7 @@ Offline natural-language command -> structured JSON -> real Android action, runn
   -> Calendar opens pre-filled for tomorrow 09:00
 ```
 
-This is **v0: base models, no fine-tuning**. It establishes the baseline the fine-tuned model has to beat. See [results/baseline.md](results/baseline.md).
+The app ships a **fine-tuned Qwen2.5-0.5B** (LoRA, Q4_K_M, 379 MB): **98.5% exact match** on 342 held-out commands, about **1.6 s** per command on the phone. Base models with few-shot prompting reach 31-41%. See [results/finetuned.md](results/finetuned.md); the earlier base-model baseline is in [results/baseline.md](results/baseline.md).
 
 ## How it works
 
@@ -49,8 +49,9 @@ data/train.jsonl ...     generated fine-tuning data (7,210 train / 363 val / 2,0
 data/gen/                data generator (templates + slot vocabularies, numbers/times computed in code)
 app/                     Expo SDK 57 app (App.tsx, src/{llm,actions,eval,validate,models}.ts)
 app/modules/tinyintent-actions/   local Expo module (Kotlin) for Android actions
-eval/score.py            scores raw on-device outputs -> results/baseline.md
-scripts/                 push_models.ps1, pull_results.ps1, ti.sh (drive the app from the PC)
+eval/compare.py          fine-tuned vs base on-device runs -> results/finetuned.md (evaluation matrix)
+eval/score.py            base-model baseline runs -> results/baseline.md
+scripts/                 push_models.ps1, pull_results.ps1, ti.sh (drive the app from the PC), run_evals.sh (evals with cool-down)
 docs/device.md           device specs
 ```
 
@@ -74,13 +75,28 @@ cd ..\..; powershell -File scripts\push_models.ps1
 Keep the phone **unlocked with the app in the foreground**. With the lock screen up, Android moves the app to the background cpuset (little cores only) and generation is ~3x slower.
 
 ```bash
-/usr/bin/bash scripts/ti.sh parse "turn on the flashlight" qwen3-0.6b 6 1   # model, threads, execute
-/usr/bin/bash scripts/ti.sh bench qwen3-0.6b 2,4,6,8
-/usr/bin/bash scripts/ti.sh eval all 6                                      # 3 models x constrained/free
-powershell -File scripts/pull_results.ps1                                   # pull + score -> results/baseline.md
+/usr/bin/bash scripts/ti.sh parse "turn on the flashlight" qwen2.5-0.5b-ft 6 1 auto  # model, threads, execute, mode
+/usr/bin/bash scripts/ti.sh bench qwen2.5-0.5b-ft 2,4,6,8
+/usr/bin/bash scripts/run_evals.sh qwen2.5-0.5b-ft:auto qwen3-0.6b:free     # evals, waits for battery < 37 C between runs
+powershell -File scripts/pull_results.ps1                                     # pull + compare -> results/finetuned.md
 ```
 
 (`/usr/bin/bash` = Git Bash; plain `bash` on this machine resolves to WSL.)
+
+## Fine-tuned results (on the phone)
+
+From [results/finetuned.md](results/finetuned.md): 342 commands (test v1 + test hard), 6 threads, `auto` decoding for the fine-tuned models (free decoding, plus one grammar-constrained retry if the answer is invalid).
+
+| Model | Exact match | Intent acc | p50 latency | p95 latency |
+|---|---|---|---|---|
+| **Qwen2.5-0.5B fine-tuned** | **98.5%** | 99.7% | 1.63 s | 2.83 s |
+| Qwen3-0.6B fine-tuned | 97.7% | 99.1% | 1.56 s | 2.56 s |
+| Qwen3-0.6B base + few-shot | 41.2% | 74.0% | 6.38 s | 10.40 s |
+| Qwen2.5-0.5B base + few-shot | 31.3% | 52.3% | 2.44 s | 3.95 s |
+
+The phone gives the same answers as llama-server on the PC for the same GGUF (0 and 1 differences out of 342).
+The remaining errors are hour+minute durations, "quarter to seven", "opn gmial" and "how do I ..." questions.
+Both test sets were written by the same author as the training templates, so a real-user test set is next.
 
 ## Baseline results
 

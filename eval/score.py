@@ -1,4 +1,6 @@
-"""Score on-device eval runs (results/raw/*.json) and write results/baseline.md.
+"""Score the base-model baseline runs (results/raw/baseline_v1/*.json) and write results/baseline.md.
+
+Fine-tuned vs base comparisons are written by eval/compare.py (results/finetuned.md).
 
 Each raw file is written by the app (app/src/eval.ts) and holds the model's raw output per test case,
 so scoring rules can change without re-running inference on the phone. Rows tagged "hinglish" belong to the
@@ -12,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "results" / "raw"
+BASELINE_RAW = RAW / "baseline_v1"  # the 2026-11-22 base-model runs (test v1 only)
 MODELS_DIR = ROOT / ".cache" / "models"
 STOP = {"a", "an", "the", "some", "my", "please"}
 TAGS = ["basic", "paraphrase", "typo", "ambiguous", "oos"]
@@ -115,9 +118,9 @@ def ranked(scores):
 
 
 def main():
-    files = sorted(RAW.glob("*.json"))
+    files = sorted(BASELINE_RAW.glob("*.json"))
     if not files:
-        sys.exit(f"No result files in {RAW}")
+        sys.exit(f"No result files in {BASELINE_RAW}")
     runs = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     present = [s for s in SET_NAMES if any(r.get("set", "v1") == s for run in runs for r in run["rows"])]
     scores = ranked(score(run) for run in runs)  # all English sets combined: used for the detail sections

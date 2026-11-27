@@ -15,8 +15,8 @@ import {
 } from 'react-native';
 import { execute, type ActionResult } from './src/actions';
 import { runEval, type EvalSummary } from './src/eval';
-import { bench, loadModel, parseCommand, type ParseResult } from './src/llm';
-import { MODELS, installedModels, type ModelInfo } from './src/models';
+import { DECODE_MODES, bench, loadModel, parseCommand, type DecodeMode, type ParseResult } from './src/llm';
+import { DEFAULT_MODEL, MODELS, installedModels, type ModelInfo } from './src/models';
 
 const THREADS = [2, 4, 6, 8];
 const EXAMPLES = [
@@ -46,9 +46,9 @@ function Button({ label, onPress, disabled, kind = 'primary' }: { label: string;
 
 export default function App() {
   const dark = useColorScheme() === 'dark';
-  const [model, setModel] = useState<ModelInfo>(MODELS[0]);
-  const [threads, setThreads] = useState(4);
-  const [constrained, setConstrained] = useState(true);
+  const [model, setModel] = useState<ModelInfo>(DEFAULT_MODEL);
+  const [threads, setThreads] = useState(6);
+  const [mode, setMode] = useState<DecodeMode>('auto');
   const [executeActions, setExecuteActions] = useState(true);
   const [installed, setInstalled] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState<string | null>(null);
@@ -88,13 +88,13 @@ export default function App() {
   }, []);
 
   const run = useCallback(
-    (text: string, opts: { m: ModelInfo; t: number; c: boolean; exec: boolean }) =>
+    (text: string, opts: { m: ModelInfo; t: number; c: DecodeMode; exec: boolean }) =>
       guard('parse', async () => {
         setAction(null);
         await ensureModel(opts.m, opts.t);
         const r = await parseCommand(text, opts.c);
         setResult(r);
-        console.log(`[tinyintent] parse ${JSON.stringify({ input: text, model: opts.m.id, constrained: opts.c, text: r.text, valid: !r.errors.length, latencyMs: r.latencyMs, timings: r.timings })}`);
+        console.log(`[tinyintent] parse ${JSON.stringify({ input: text, model: opts.m.id, mode: opts.c, text: r.text, valid: !r.errors.length, retried: r.retried, firstText: r.firstText, latencyMs: r.latencyMs, timings: r.timings })}`);
         if (opts.exec && r.parsed) {
           const a = await execute(r.parsed);
           setAction(a);
@@ -105,14 +105,14 @@ export default function App() {
   );
 
   const evalRuns = useCallback(
-    (runs: { m: ModelInfo; c: boolean }[], t: number) =>
+    (runs: { m: ModelInfo; c: DecodeMode }[], t: number) =>
       guard('eval', async () => {
         stopRef.current = false;
         await activateKeepAwakeAsync();
         try {
           for (const r of runs) {
             if (stopRef.current) break;
-            setStatus(`Eval ${r.m.label} - ${r.c ? 'constrained' : 'free'} - ${t} threads`);
+            setStatus(`Eval ${r.m.label} - ${r.c} - ${t} threads`);
             const s = await runEval(r.m, r.c, t, (done, total, last) =>
               setProgress(`${done}/${total}  last ${last?.latencyMs ?? 0} ms`), () => stopRef.current);
             setSummaries((prev) => [s, ...prev]);
@@ -159,14 +159,15 @@ export default function App() {
       if (!url) return;
       const u = new URL(url);
       const q = (k: string) => u.searchParams.get(k);
-      const pick = (id: string | null) => MODELS.find((x) => x.id === id) ?? MODELS[0];
-      const t = Number(q('threads')) || 4;
-      const c = q('mode') !== 'free';
-      if (u.host === 'parse') run(q('text') ?? '', { m: pick(q('model')), t, c, exec: q('exec') === '1' });
+      const pick = (id: string | null) => MODELS.find((x) => x.id === id) ?? DEFAULT_MODEL;
+      const t = Number(q('threads')) || 6;
+      // mode: auto | free | constrained, or a comma list for eval (default eval: free,constrained)
+      const modes = (q('mode') ?? '').split(',').filter((x): x is DecodeMode => DECODE_MODES.includes(x as DecodeMode));
+      if (u.host === 'parse') run(q('text') ?? '', { m: pick(q('model')), t, c: modes[0] ?? 'auto', exec: q('exec') === '1' });
       if (u.host === 'eval') {
         const ms = q('models') === 'all' || !q('models') ? MODELS : MODELS.filter((x) => q('models')!.split(',').includes(x.id));
-        const modes = q('mode') ? [c] : [true, false];
-        evalRuns(ms.flatMap((m) => modes.map((mode) => ({ m, c: mode }))), t);
+        const evalModes: DecodeMode[] = modes.length ? modes : ['free', 'constrained'];
+        evalRuns(ms.flatMap((m) => evalModes.map((c) => ({ m, c }))), t);
       }
       if (u.host === 'bench') runBench(pick(q('model')), (q('threads') ?? '2,4,6,8').split(',').map(Number));
     };
@@ -197,9 +198,11 @@ export default function App() {
             <Chip key={t} label={String(t)} active={t === threads} onPress={() => setThreads(t)} disabled={!!busy} />
           ))}
         </View>
-        <View style={styles.switchRow}>
-          <Text style={{ color: c.fg }}>Constrained JSON (grammar)</Text>
-          <Switch value={constrained} onValueChange={setConstrained} />
+        <Text style={[styles.label, { color: c.muted }]}>Decoding (auto = free, grammar retry if invalid)</Text>
+        <View style={styles.row}>
+          {DECODE_MODES.map((d) => (
+            <Chip key={d} label={d} active={d === mode} onPress={() => setMode(d)} disabled={!!busy} />
+          ))}
         </View>
         <View style={styles.switchRow}>
           <Text style={{ color: c.fg }}>Execute action</Text>
@@ -212,12 +215,12 @@ export default function App() {
           onChangeText={setCommand}
           placeholder="Type a command..."
           placeholderTextColor={c.muted}
-          onSubmitEditing={() => run(command, { m: model, t: threads, c: constrained, exec: executeActions })}
+          onSubmitEditing={() => run(command, { m: model, t: threads, c: mode, exec: executeActions })}
           returnKeyType="go"
         />
         <Button
           label={busy === 'parse' ? 'Thinking...' : executeActions ? 'Run' : 'Parse (dry run)'}
-          onPress={() => run(command, { m: model, t: threads, c: constrained, exec: executeActions })}
+          onPress={() => run(command, { m: model, t: threads, c: mode, exec: executeActions })}
           disabled={!!busy || missing || !command.trim()}
         />
         <View style={[styles.row, { marginTop: 8 }]}>
@@ -233,7 +236,7 @@ export default function App() {
             <Text style={[styles.mono, { color: c.fg }]}>{result.parsed ? JSON.stringify(result.parsed, null, 2) : result.text}</Text>
             {!result.parsed && <Text style={{ color: c.bad, marginTop: 6 }}>{result.errors.join('; ')}</Text>}
             <Text style={[styles.meta, { color: c.muted }]}>
-              {result.latencyMs} ms total | {result.timings.prompt_n} new prompt tok ({result.timings.cache_n} cached) in{' '}
+              {result.retried ? 'retried with grammar | ' : ''}{result.latencyMs} ms total | {result.timings.prompt_n} new prompt tok ({result.timings.cache_n} cached) in{' '}
               {Math.round(result.timings.prompt_ms)} ms | {result.timings.predicted_n} tok at {result.timings.predicted_per_second.toFixed(1)} tok/s
             </Text>
           </View>
@@ -242,8 +245,8 @@ export default function App() {
 
         <Text style={[styles.section, { color: c.fg }]}>Evaluation</Text>
         <View style={styles.row}>
-          <Button kind="ghost" label="Eval this model" onPress={() => evalRuns([{ m: model, c: constrained }], threads)} disabled={!!busy || missing} />
-          <Button kind="ghost" label="Eval all (3 x 2)" onPress={() => evalRuns(MODELS.flatMap((m) => [{ m, c: true }, { m, c: false }]), threads)} disabled={!!busy} />
+          <Button kind="ghost" label="Eval this model" onPress={() => evalRuns([{ m: model, c: mode }], threads)} disabled={!!busy || missing} />
+          <Button kind="ghost" label="Eval FT vs base" onPress={() => evalRuns(MODELS.filter((m) => installed.has(m.file) && m.id !== 'qwen2.5-1.5b').map((m) => ({ m, c: m.finetuned ? 'auto' : 'free' })), threads)} disabled={!!busy} />
           <Button kind="ghost" label="Bench threads" onPress={() => runBench(model, THREADS)} disabled={!!busy || missing} />
           {busy === 'eval' && <Button kind="ghost" label="Stop" onPress={() => (stopRef.current = true)} />}
         </View>
@@ -254,7 +257,7 @@ export default function App() {
               {s.model} - {s.mode} - {s.threads}t (n={s.n})
             </Text>
             <Text style={[styles.mono, { color: c.fg }]}>
-              JSON {s.jsonParseRate}% | schema {s.schemaValidRate}% | intent {s.intentAccuracy}%{'\n'}
+              JSON {s.jsonParseRate}% | schema {s.schemaValidRate}% | intent {s.intentAccuracy}%{s.mode === 'auto' ? ` | retry ${s.retryRate}%` : ''}{'\n'}
               p50 {s.latencyP50} ms | p95 {s.latencyP95} ms | gen {s.genTokPerSec} tok/s
             </Text>
           </View>

@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import Actions from '../modules/tinyintent-actions';
 import testset from './generated/testset.json';
-import { loadModel, parseCommand, type ParseResult } from './llm';
+import { loadModel, parseCommand, type DecodeMode, type ParseResult } from './llm';
 import type { ModelInfo } from './models';
 
 type TestCase = { input: string; expected: { intent: string; entities: Record<string, unknown> }; tag: string };
@@ -9,12 +9,13 @@ const TESTS = testset as TestCase[];
 
 export type EvalSummary = {
   model: string;
-  mode: 'constrained' | 'free';
+  mode: DecodeMode;
   threads: number;
   n: number;
   jsonParseRate: number;
   schemaValidRate: number;
   intentAccuracy: number;
+  retryRate: number;
   latencyP50: number;
   latencyP95: number;
   promptTokensP50: number;
@@ -31,22 +32,21 @@ const quantile = (xs: number[], q: number) => {
 
 export async function runEval(
   model: ModelInfo,
-  constrained: boolean,
+  mode: DecodeMode,
   threads: number,
   onProgress: (done: number, total: number, last?: ParseResult) => void,
   shouldStop: () => boolean = () => false,
 ): Promise<EvalSummary> {
   const loadMs = await loadModel(model, threads);
-  await parseCommand('warm up the cache', constrained); // fills the KV cache with the shared prompt prefix
+  await parseCommand('warm up the cache', mode); // fills the KV cache with the shared prompt prefix
   const rows: (TestCase & ParseResult)[] = [];
   for (const t of TESTS) {
     if (shouldStop()) break;
-    const r = await parseCommand(t.input, constrained);
+    const r = await parseCommand(t.input, mode);
     rows.push({ ...t, ...r });
     onProgress(rows.length, TESTS.length, r);
   }
   const n = rows.length;
-  const mode = constrained ? 'constrained' : 'free';
   const gen = rows.reduce((a, r) => [a[0] + r.timings.predicted_n, a[1] + r.timings.predicted_ms], [0, 0]);
   const summary: Omit<EvalSummary, 'file'> = {
     model: model.id,
@@ -56,6 +56,7 @@ export async function runEval(
     jsonParseRate: pct(rows.filter((r) => r.jsonOk).length, n),
     schemaValidRate: pct(rows.filter((r) => r.parsed).length, n),
     intentAccuracy: pct(rows.filter((r) => r.parsed?.intent === r.expected.intent).length, n),
+    retryRate: pct(rows.filter((r) => r.retried).length, n),
     latencyP50: quantile(rows.map((r) => r.latencyMs), 0.5),
     latencyP95: quantile(rows.map((r) => r.latencyMs), 0.95),
     promptTokensP50: quantile(rows.map((r) => r.timings.prompt_n), 0.5),

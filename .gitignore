@@ -3,3 +3,12 @@
 results/raw/
 app/modules/*/android/build/
 __pycache__/
+runs/
+# local agent notes and tool settings (kept on disk, not published)
+AGENTS.md
+app/AGENTS.md
+.claude/
+app/.claude/
+CLAUDE.md
+CLAUDE.local.md
+.claude.json

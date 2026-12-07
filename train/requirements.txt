@@ -1,0 +1,7 @@
+# Training / HF evaluation (CUDA GPU). Versions used for the published runs: peft 0.21.2.
+torch
+transformers
+peft
+datasets
+accelerate
+# GGUF export also needs a llama.cpp checkout (convert_hf_to_gguf.py, llama-quantize, llama-server).

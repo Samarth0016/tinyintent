@@ -19,6 +19,17 @@ test cases are archived in `archive/test_hinglish.jsonl` and excluded from scori
 
 Never train on `test.jsonl` / `test_hard.jsonl`. They are the only honest measure of generalization.
 
+## Vocabulary provenance
+
+The message and note bodies are literal examples in `gen/vocab.py`; the generator selects from these lists, not
+from a phone's messages or contacts. The original v1 dataset included a dialable-looking number and password-,
+PIN- and identifier-like examples. The dataset author confirmed that these values were invented for the generator.
+They have been replaced with ordinary task text in the current generated splits to avoid ambiguity.
+Do not add real contact details, credentials or account identifiers as examples.
+
+The released v1 weights and reported scores are unchanged. The dataset used for those runs is at research commit
+`848b7eeecb6d9b984a49d317b330fd90e88cb4a7`; regenerating from the current vocabulary produces different training data.
+
 ## Formats
 
 Raw (`train/val/pilot.jsonl`):

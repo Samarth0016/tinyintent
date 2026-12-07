@@ -83,6 +83,8 @@ def score(run, sets=None, retired=False):
     gen_n = sum(r["timings"]["predicted_n"] for r in rows)
     gen_ms = sum(r["timings"]["predicted_ms"] for r in rows)
     model_file = MODELS_DIR / run["meta"]["modelFile"]
+    if not model_file.exists():
+        model_file = MODELS_DIR / "v1" / model_file.name
     return {
         **{k: run["summary"][k] for k in ("model", "mode", "threads")},
         "n": n,

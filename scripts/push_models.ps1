@@ -6,10 +6,19 @@ $adb = Join-Path $env:LOCALAPPDATA "Android\Sdk\platform-tools\adb.exe"
 $pkg = "com.tinyintent.app"
 $dest = "/sdcard/Android/data/$pkg/files/models"
 $src = Join-Path $PSScriptRoot "..\.cache\models"
-# The TinyIntent product app loads the shipped model by a versioned name, so it goes to the phone under that name.
-# A copy already there under the old name is renamed in place instead of pushed again. The dev app in app/ still
-# expects the old name.
-$deviceName = @{ "tinyintent-qwen2.5-0.5b-ft-Q4_K_M.gguf" = "tinyintent-qwen2.5-0.5b-ft-v1-Q4_K_M.gguf" }
+# hf download preserves v1/. Prefer the published file over flat or legacy copies.
+$legacy = "tinyintent-qwen2.5-0.5b-ft-Q4_K_M.gguf"
+$shipped = "tinyintent-qwen2.5-0.5b-ft-v1-Q4_K_M.gguf"
+$models = @{}
+foreach ($file in (Get-ChildItem -LiteralPath $src -File -Filter *.gguf)) {
+  if ($file.Name -eq $legacy) {
+    if (!$models.ContainsKey($shipped)) { $models[$shipped] = $file }
+  } else { $models[$file.Name] = $file }
+}
+$published = Join-Path $src "v1\$shipped"
+if (Test-Path -LiteralPath $published -PathType Leaf) { $models[$shipped] = Get-Item -LiteralPath $published }
+$names = @($models.Keys | Where-Object { $_ -like "*$Only*" } | Sort-Object)
+if (!$names.Count) { throw "No matching GGUF in $src or $src\v1 (filter: '$Only')." }
 function RemoteSize($name) { "$(& $adb shell "stat -c %s '$dest/$name' 2>/dev/null")".Trim() }
 # After a fresh install the app must create its own files folder first: if adb creates it, Android leaves it owned by
 # the shell and the app can't read the model (seen on a Pixel 7a, Android 16). So open the app once if it's missing.
@@ -19,16 +28,18 @@ if ("$(& $adb shell "[ -d /sdcard/Android/data/$pkg/files ] && echo yes")".Trim(
   Start-Sleep -Seconds 4
 }
 & $adb shell mkdir -p $dest
-Get-ChildItem $src -Filter *.gguf | Where-Object { $_.Name -like "*$Only*" } | ForEach-Object {
-  $name = $_.Name
-  if ($deviceName.ContainsKey($name)) { $name = $deviceName[$name] }
-  if ((RemoteSize $name) -eq "$($_.Length)") { Write-Host "skip $name (already on device)"; return }
-  if ($name -ne $_.Name -and (RemoteSize $_.Name) -eq "$($_.Length)") {
-    Write-Host "rename $($_.Name) -> $name (on device)"
-    & $adb shell mv "'$dest/$($_.Name)'" "'$dest/$name'"
-    return
+if ($LASTEXITCODE -ne 0) { throw "adb could not create $dest" }
+foreach ($name in $names) {
+  $file = $models[$name]
+  if ((RemoteSize $name) -eq "$($file.Length)") { Write-Host "skip $name (already on device)"; continue }
+  if ($name -eq $shipped -and (RemoteSize $legacy) -eq "$($file.Length)") {
+    Write-Host "rename $legacy -> $shipped (on device)"
+    & $adb shell mv "$dest/$legacy" "$dest/$shipped"
+    if ($LASTEXITCODE -ne 0) { throw "adb could not rename $legacy" }
+    continue
   }
-  Write-Host "push $name ($([math]::Round($_.Length / 1MB)) MB)"
-  & $adb push $_.FullName "$dest/$name"
+  Write-Host "push $name ($([math]::Round($file.Length / 1MB)) MB)"
+  & $adb push $file.FullName "$dest/$name"
+  if ($LASTEXITCODE -ne 0) { throw "adb push failed for $name" }
 }
 & $adb shell ls -l $dest

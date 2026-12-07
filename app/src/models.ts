@@ -7,7 +7,7 @@ import Actions from '../modules/tinyintent-actions';
 export type ModelInfo = { id: string; label: string; file: string; finetuned?: boolean };
 
 export const MODELS: ModelInfo[] = [
-  { id: 'qwen2.5-0.5b-ft', label: 'Qwen2.5 0.5B FT', file: 'tinyintent-qwen2.5-0.5b-ft-Q4_K_M.gguf', finetuned: true },
+  { id: 'qwen2.5-0.5b-ft', label: 'Qwen2.5 0.5B FT', file: 'tinyintent-qwen2.5-0.5b-ft-v1-Q4_K_M.gguf', finetuned: true },
   { id: 'qwen3-0.6b-ft', label: 'Qwen3 0.6B FT', file: 'tinyintent-qwen3-0.6b-ft-Q4_K_M.gguf', finetuned: true },
   { id: 'qwen3-0.6b', label: 'Qwen3 0.6B', file: 'Qwen3-0.6B-Q4_K_M.gguf' },
   { id: 'qwen2.5-0.5b', label: 'Qwen2.5 0.5B', file: 'qwen2.5-0.5b-instruct-q4_k_m.gguf' },

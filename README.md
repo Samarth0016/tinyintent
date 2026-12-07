@@ -92,8 +92,9 @@ Windows-flavoured (Node 24, JDK 17, Android SDK 36, NDK 27.1):
 cd app; npm install; npx expo prebuild --platform android
 cd android; .\gradlew app:assembleRelease -PreactNativeArchitectures=arm64-v8a
 adb install -r app\build\outputs\apk\release\app-release.apk
-hf download semitune/tinyintent-qwen2.5-0.5b v1/tinyintent-qwen2.5-0.5b-ft-v1-Q4_K_M.gguf --local-dir ..\..\.cache\models
-cd ..\..; powershell -File scripts\push_models.ps1     # GGUFs from .cache/models
+cd ..\..
+hf download semitune/tinyintent-qwen2.5-0.5b LICENSE v1/tinyintent-qwen2.5-0.5b-ft-v1-Q4_K_M.gguf --revision 57344d7efef080212951dc830c9e295461ba1dca --local-dir .cache\models
+powershell -File scripts\push_models.ps1 -Only qwen2.5-0.5b-ft
 ```
 
 ```bash

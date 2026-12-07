@@ -11,6 +11,9 @@ fully offline on a 2021 budget phone (Samsung Galaxy A32 4G, Helio G80, CPU only
 This repo has the schema, the data generator and datasets, the LoRA training and evaluation scripts, and a small
 React Native test app that runs the GGUF on the phone. Write-up: [Teaching a budget phone](https://samarthai.me/writing/teaching-a-budget-phone).
 
+**Model:** [semitune/tinyintent-qwen2.5-0.5b](https://huggingface.co/semitune/tinyintent-qwen2.5-0.5b) on Hugging Face has the Q4_K_M GGUF and the LoRA adapter, one folder
+per version (`v1/` is the release below). The app that uses it is [tinyintent-product](https://github.com/Samarth0016/tinyintent-product).
+
 ## Results
 
 342 held-out commands, measured on the phone (6 threads, Q4_K_M GGUF). Details in [results/finetuned.md](results/finetuned.md)
@@ -89,6 +92,7 @@ Windows-flavoured (Node 24, JDK 17, Android SDK 36, NDK 27.1):
 cd app; npm install; npx expo prebuild --platform android
 cd android; .\gradlew app:assembleRelease -PreactNativeArchitectures=arm64-v8a
 adb install -r app\build\outputs\apk\release\app-release.apk
+hf download semitune/tinyintent-qwen2.5-0.5b v1/tinyintent-qwen2.5-0.5b-ft-v1-Q4_K_M.gguf --local-dir ..\..\.cache\models
 cd ..\..; powershell -File scripts\push_models.ps1     # GGUFs from .cache/models
 ```
 
